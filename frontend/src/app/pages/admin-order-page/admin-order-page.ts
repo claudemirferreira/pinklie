@@ -60,6 +60,14 @@ export class AdminOrderPage {
     });
   }
 
+  changeStatus(status: string): void {
+    this.message.set('');
+    this.admin.changeStatus(this.orderId, status).subscribe({
+      next: (order) => this.apply(order),
+      error: (error: HttpErrorResponse) => this.message.set(error.error?.message ?? 'Não foi possível atualizar o status.'),
+    });
+  }
+
   private reload(): void {
     this.admin.get(this.orderId).subscribe({
       next: (order) => this.apply(order),

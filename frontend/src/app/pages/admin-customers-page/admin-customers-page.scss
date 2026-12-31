@@ -1,0 +1,48 @@
+form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #e4cdd6;
+  border-radius: 10px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #b4235a;
+  color: #fff;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+a {
+  color: #b4235a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.error {
+  color: #8a2048;
+}

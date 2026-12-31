@@ -14,4 +14,6 @@ public interface UserRepository {
     Optional<Customer> findByDocument(String document);
 
     Optional<Customer> findById(UUID id);
+
+    java.util.List<Customer> searchCustomers(String query);
 }

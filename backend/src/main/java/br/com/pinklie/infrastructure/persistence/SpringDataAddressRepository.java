@@ -8,4 +8,6 @@ import java.util.UUID;
 public interface SpringDataAddressRepository extends JpaRepository<AddressEntity, UUID> {
 
     Optional<AddressEntity> findByIdAndUserId(UUID id, UUID userId);
+
+    java.util.List<AddressEntity> findByUserIdOrderByCreatedAtDesc(UUID userId);
 }

@@ -1,11 +1,14 @@
 package br.com.pinklie.api;
 
 import br.com.pinklie.application.dto.AdminOrderResponse;
+import br.com.pinklie.application.dto.ChangeOrderStatusRequest;
 import br.com.pinklie.application.dto.ConfirmWhatsAppOrderRequest;
 import br.com.pinklie.application.dto.UpdateAdminOrderRequest;
 import br.com.pinklie.application.usecase.CancelOrderUseCase;
+import br.com.pinklie.application.usecase.ChangeOrderStatusUseCase;
 import br.com.pinklie.application.usecase.ConfirmWhatsAppOrderUseCase;
 import br.com.pinklie.application.usecase.GetAdminOrderUseCase;
+import br.com.pinklie.application.usecase.ListAdminOrdersUseCase;
 import br.com.pinklie.application.usecase.UpdateWhatsAppOrderUseCase;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -24,28 +27,35 @@ import java.util.UUID;
 public class AdminOrderController {
 
     private final GetAdminOrderUseCase getAdminOrderUseCase;
+    private final ListAdminOrdersUseCase listAdminOrdersUseCase;
     private final UpdateWhatsAppOrderUseCase updateWhatsAppOrderUseCase;
     private final ConfirmWhatsAppOrderUseCase confirmWhatsAppOrderUseCase;
     private final CancelOrderUseCase cancelOrderUseCase;
+    private final ChangeOrderStatusUseCase changeOrderStatusUseCase;
 
     public AdminOrderController(
             GetAdminOrderUseCase getAdminOrderUseCase,
+            ListAdminOrdersUseCase listAdminOrdersUseCase,
             UpdateWhatsAppOrderUseCase updateWhatsAppOrderUseCase,
             ConfirmWhatsAppOrderUseCase confirmWhatsAppOrderUseCase,
-            CancelOrderUseCase cancelOrderUseCase
+            CancelOrderUseCase cancelOrderUseCase,
+            ChangeOrderStatusUseCase changeOrderStatusUseCase
     ) {
         this.getAdminOrderUseCase = getAdminOrderUseCase;
+        this.listAdminOrdersUseCase = listAdminOrdersUseCase;
         this.updateWhatsAppOrderUseCase = updateWhatsAppOrderUseCase;
         this.confirmWhatsAppOrderUseCase = confirmWhatsAppOrderUseCase;
         this.cancelOrderUseCase = cancelOrderUseCase;
+        this.changeOrderStatusUseCase = changeOrderStatusUseCase;
     }
 
     @GetMapping
     public List<AdminOrderResponse> list(
             @RequestParam(required = false) String status,
-            @RequestParam(required = false) String channel
+            @RequestParam(required = false) String channel,
+            @RequestParam(required = false) String payment
     ) {
-        return getAdminOrderUseCase.list(status, channel);
+        return listAdminOrdersUseCase.execute(status, channel, payment);
     }
 
     @GetMapping("/{id}")
@@ -66,5 +76,10 @@ public class AdminOrderController {
     @PostMapping("/{id}/cancel")
     public AdminOrderResponse cancel(@PathVariable UUID id) {
         return cancelOrderUseCase.execute(id);
+    }
+
+    @PatchMapping("/{id}/status")
+    public AdminOrderResponse status(@PathVariable UUID id, @RequestBody ChangeOrderStatusRequest request) {
+        return changeOrderStatusUseCase.execute(id, request.status());
     }
 }

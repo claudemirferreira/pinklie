@@ -1,12 +1,13 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AdminOrder } from '../../core/admin.models';
 import { AdminService } from '../../core/admin.service';
 
 @Component({
   selector: 'app-admin-orders-page',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, FormsModule, RouterLink],
   templateUrl: './admin-orders-page.html',
   styleUrl: './admin-orders-page.scss',
 })
@@ -15,11 +16,19 @@ export class AdminOrdersPage {
 
   readonly orders = signal<AdminOrder[]>([]);
   readonly message = signal('');
+  status = '';
+  channel = '';
+  payment = '';
 
   constructor() {
-    this.admin.list('WHATSAPP_PENDING', 'WHATSAPP').subscribe({
+    this.load();
+  }
+
+  load(): void {
+    this.message.set('');
+    this.admin.list(this.status, this.channel, this.payment).subscribe({
       next: (orders) => this.orders.set(orders),
-      error: () => this.message.set('Não foi possível carregar os pedidos do WhatsApp.'),
+      error: () => this.message.set('Não foi possível carregar os pedidos.'),
     });
   }
 }

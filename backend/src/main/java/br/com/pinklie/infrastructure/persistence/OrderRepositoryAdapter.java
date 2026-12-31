@@ -260,6 +260,21 @@ public class OrderRepositoryAdapter implements OrderRepository {
     }
 
     @Override
+    @Transactional
+    public AdminOrder changeStatus(UUID id, String status, boolean restoreStock) {
+        OrderEntity order = orderRepository.findDetailedById(id).orElseThrow(OrderNotFoundException::new);
+        if (restoreStock) {
+            restoreStock(order);
+        }
+        if ("AWAITING_PAYMENT".equals(status) && order.getAwaitingPaymentAt() == null) {
+            order.setAwaitingPaymentAt(OffsetDateTime.now());
+        }
+        order.setStatus(status);
+        orderRepository.save(order);
+        return toAdminOrder(order);
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public List<StoreOrder> findAwaitingPayment() {
         return orderRepository.findDetailedByStatus("AWAITING_PAYMENT").stream().map(this::toStoreOrder).toList();

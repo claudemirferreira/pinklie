@@ -28,4 +28,10 @@ public class AddressRepositoryAdapter implements AddressRepository {
     public Optional<Address> findByIdAndUserId(UUID id, UUID userId) {
         return repository.findByIdAndUserId(id, userId).map(AddressEntity::toDomain);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public java.util.List<Address> findByUserId(UUID userId) {
+        return repository.findByUserIdOrderByCreatedAtDesc(userId).stream().map(AddressEntity::toDomain).toList();
+    }
 }

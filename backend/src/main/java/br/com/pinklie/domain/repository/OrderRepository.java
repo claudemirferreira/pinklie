@@ -39,6 +39,8 @@ public interface OrderRepository {
 
     boolean cancelAndRestoreStock(UUID orderId);
 
+    AdminOrder changeStatus(UUID id, String status, boolean restoreStock);
+
     List<StoreOrder> findAwaitingPayment();
 
     record ItemQuantity(UUID itemId, int quantity) {

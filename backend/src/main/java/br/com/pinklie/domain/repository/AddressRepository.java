@@ -10,4 +10,6 @@ public interface AddressRepository {
     Address save(Address address);
 
     Optional<Address> findByIdAndUserId(UUID id, UUID userId);
+
+    java.util.List<Address> findByUserId(UUID userId);
 }

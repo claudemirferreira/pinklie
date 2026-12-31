@@ -76,4 +76,32 @@ public class StoreSettingsEntity {
     public String getWhatsappNumber() {
         return whatsappNumber;
     }
+
+    public void setMinOrderCents(int minOrderCents) {
+        this.minOrderCents = minOrderCents;
+    }
+
+    public void setManausShippingCents(int manausShippingCents) {
+        this.manausShippingCents = manausShippingCents;
+    }
+
+    public void setManausDeadlineDays(int manausDeadlineDays) {
+        this.manausDeadlineDays = manausDeadlineDays;
+    }
+
+    public void setPixEnabled(boolean pixEnabled) {
+        this.pixEnabled = pixEnabled;
+    }
+
+    public void setCardEnabled(boolean cardEnabled) {
+        this.cardEnabled = cardEnabled;
+    }
+
+    public void setBoletoEnabled(boolean boletoEnabled) {
+        this.boletoEnabled = boletoEnabled;
+    }
+
+    public void setWhatsappNumber(String whatsappNumber) {
+        this.whatsappNumber = whatsappNumber;
+    }
 }

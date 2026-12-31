@@ -52,6 +52,23 @@
     <p>Subtotal: {{ current.subtotal | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
     <p>Frete: {{ current.shipping | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
     <p>Total: {{ current.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+    <div class="actions">
+      @if (current.status === 'AWAITING_PAYMENT') {
+        <button type="button" (click)="changeStatus('PAID')">Confirmar pagamento</button>
+      }
+      @if (current.status === 'PAID') {
+        <button type="button" (click)="changeStatus('SEPARATING')">Marcar separação</button>
+      }
+      @if (current.status === 'SEPARATING') {
+        <button type="button" (click)="changeStatus('OUT_FOR_DELIVERY')">Saiu para entrega</button>
+      }
+      @if (current.status === 'OUT_FOR_DELIVERY') {
+        <button type="button" (click)="changeStatus('DELIVERED')">Marcar entregue</button>
+      }
+      @if (current.status !== 'DELIVERED' && current.status !== 'CANCELLED') {
+        <button type="button" class="ghost" (click)="changeStatus('CANCELLED')">Cancelar pedido</button>
+      }
+    </div>
   }
 }
 

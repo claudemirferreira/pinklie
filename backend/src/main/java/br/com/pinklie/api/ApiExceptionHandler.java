@@ -16,6 +16,13 @@ import br.com.pinklie.application.exception.PaymentMethodDisabledException;
 import br.com.pinklie.application.exception.MinOrderNotReachedException;
 import br.com.pinklie.application.exception.RegistrationRejectedException;
 import br.com.pinklie.application.exception.VariantUnavailableException;
+import br.com.pinklie.application.exception.CustomerNotFoundException;
+import br.com.pinklie.application.exception.DuplicateProductException;
+import br.com.pinklie.application.exception.InvalidImageException;
+import br.com.pinklie.application.exception.InvalidProductException;
+import br.com.pinklie.application.exception.InvalidSettingsException;
+import br.com.pinklie.application.exception.PaymentMethodsRequiredException;
+import br.com.pinklie.application.exception.ProductNotFoundException;
 import br.com.pinklie.application.exception.WhatsAppNotConfiguredException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,9 +40,14 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", exception.getMessage()));
     }
 
-    @ExceptionHandler({CartItemNotFoundException.class, VariantUnavailableException.class, AddressNotFoundException.class, OrderNotFoundException.class})
+    @ExceptionHandler({CartItemNotFoundException.class, VariantUnavailableException.class, AddressNotFoundException.class, OrderNotFoundException.class, ProductNotFoundException.class, CustomerNotFoundException.class})
     ResponseEntity<Map<String, Object>> notFound(RuntimeException exception) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", exception.getMessage()));
+    }
+
+    @ExceptionHandler(DuplicateProductException.class)
+    ResponseEntity<Map<String, Object>> duplicate(DuplicateProductException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", exception.getMessage()));
     }
 
     @ExceptionHandler(DeliveryOnlyManausException.class)
@@ -46,7 +58,7 @@ public class ApiExceptionHandler {
         ));
     }
 
-    @ExceptionHandler({IncompleteCepException.class, EmptyCartException.class, InvalidPaymentException.class, InvalidWebhookException.class, InvalidOrderException.class})
+    @ExceptionHandler({IncompleteCepException.class, EmptyCartException.class, InvalidPaymentException.class, InvalidWebhookException.class, InvalidOrderException.class, InvalidProductException.class, InvalidSettingsException.class, InvalidImageException.class})
     ResponseEntity<Map<String, Object>> badRequest(RuntimeException exception) {
         return ResponseEntity.badRequest().body(Map.of("message", exception.getMessage()));
     }
@@ -56,8 +68,8 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Map.of("message", exception.getMessage()));
     }
 
-    @ExceptionHandler(PaymentMethodDisabledException.class)
-    ResponseEntity<Map<String, Object>> disabled(PaymentMethodDisabledException exception) {
+    @ExceptionHandler({PaymentMethodDisabledException.class, PaymentMethodsRequiredException.class})
+    ResponseEntity<Map<String, Object>> disabled(RuntimeException exception) {
         return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Map.of("message", exception.getMessage()));
     }
 

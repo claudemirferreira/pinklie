@@ -1,0 +1,24 @@
+a {
+  color: #b4235a;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.error {
+  color: #8a2048;
+}

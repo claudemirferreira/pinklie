@@ -40,4 +40,15 @@ public class UserRepositoryAdapter implements UserRepository {
     public Optional<Customer> findById(UUID id) {
         return repository.findById(id).map(UserEntity::toDomain);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public java.util.List<Customer> searchCustomers(String query) {
+        String text = query == null ? "" : query.trim();
+        String digits = text.replaceAll("\\D", "");
+        if (digits.isBlank()) {
+            digits = text;
+        }
+        return repository.searchCustomers(text, digits).stream().map(UserEntity::toDomain).toList();
+    }
 }

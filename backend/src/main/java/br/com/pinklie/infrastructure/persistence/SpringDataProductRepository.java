@@ -49,4 +49,30 @@ public interface SpringDataProductRepository extends JpaRepository<ProductEntity
             WHERE p.slug = :slug AND p.active = TRUE
             """)
     Optional<ProductEntity> findActiveBySlug(@Param("slug") String slug);
+
+    @Query("""
+            SELECT DISTINCT p FROM ProductEntity p
+            LEFT JOIN FETCH p.category
+            LEFT JOIN FETCH p.images
+            LEFT JOIN FETCH p.variants
+            ORDER BY p.name
+            """)
+    List<ProductEntity> findAllDetailed();
+
+    @Query("""
+            SELECT DISTINCT p FROM ProductEntity p
+            LEFT JOIN FETCH p.category
+            LEFT JOIN FETCH p.images
+            LEFT JOIN FETCH p.variants
+            WHERE p.id = :id
+            """)
+    Optional<ProductEntity> findDetailedById(@Param("id") UUID id);
+
+    boolean existsByCodeIgnoreCase(String code);
+
+    boolean existsBySlugIgnoreCase(String slug);
+
+    boolean existsByCodeIgnoreCaseAndIdNot(String code, UUID id);
+
+    boolean existsBySlugIgnoreCaseAndIdNot(String slug, UUID id);
 }

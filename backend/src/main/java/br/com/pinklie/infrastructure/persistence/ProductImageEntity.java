@@ -34,4 +34,13 @@ public class ProductImageEntity {
     public int getSortOrder() {
         return sortOrder;
     }
+
+    public static ProductImageEntity create(ProductEntity product, String url, int sortOrder) {
+        ProductImageEntity entity = new ProductImageEntity();
+        entity.id = UUID.randomUUID();
+        entity.product = product;
+        entity.url = url;
+        entity.sortOrder = sortOrder;
+        return entity;
+    }
 }

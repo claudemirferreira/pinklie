@@ -1,6 +1,12 @@
 package br.com.pinklie.domain.repository;
 
+import br.com.pinklie.domain.model.StoreSettings;
+
 public interface StoreSettingsRepository {
+
+    StoreSettings get();
+
+    void save(StoreSettings settings);
 
     int minOrderCents();
 

@@ -27,6 +27,8 @@ pinklie:
     secret: ${JWT_SECRET:pinklie-dev-jwt-secret-change-me-32b}
   payments:
     sandbox: ${PAYMENTS_SANDBOX:true}
+  uploads:
+    dir: ${UPLOADS_DIR:uploads}
   mercadopago:
     access-token: ${MERCADO_PAGO_ACCESS_TOKEN:}
     webhook-secret: ${MERCADO_PAGO_WEBHOOK_SECRET:}

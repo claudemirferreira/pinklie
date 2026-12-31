@@ -1,15 +1,47 @@
-<h1>Pedidos do WhatsApp</h1>
-<p>Confira estoque, frete e pagamento antes de liberar o pedido.</p>
+<h1>Pedidos</h1>
+<p>Fila única dos pedidos do site e do WhatsApp.</p>
+
+<form class="filters" (ngSubmit)="load()">
+  <label>Status
+    <select name="status" [(ngModel)]="status">
+      <option value="">Todos</option>
+      <option value="WHATSAPP_PENDING">Aguardando a loja</option>
+      <option value="AWAITING_PAYMENT">Aguardando pagamento</option>
+      <option value="PAID">Pago</option>
+      <option value="SEPARATING">Em separação</option>
+      <option value="OUT_FOR_DELIVERY">Saiu para entrega</option>
+      <option value="DELIVERED">Entregue</option>
+      <option value="CANCELLED">Cancelado</option>
+    </select>
+  </label>
+  <label>Canal
+    <select name="channel" [(ngModel)]="channel">
+      <option value="">Todos</option>
+      <option value="SITE">Site</option>
+      <option value="WHATSAPP">WhatsApp</option>
+    </select>
+  </label>
+  <label>Pagamento
+    <select name="payment" [(ngModel)]="payment">
+      <option value="">Todos</option>
+      <option value="PENDING">Pendente</option>
+      <option value="APPROVED">Aprovado</option>
+      <option value="REJECTED">Recusado</option>
+    </select>
+  </label>
+  <button type="submit">Filtrar</button>
+</form>
 
 @if (message()) {
   <p class="error">{{ message() }}</p>
 } @else if (orders().length === 0) {
-  <p>Nenhum pedido pendente.</p>
+  <p>Nenhum pedido encontrado.</p>
 } @else {
   <ul>
     @for (order of orders(); track order.id) {
       <li>
         <a [routerLink]="['/admin/pedidos', order.id]">{{ order.orderNumber }}</a>
+        <span>{{ order.status }} · {{ order.channel }}</span>
         <span>{{ order.customerName }} · {{ order.customerWhatsapp }}</span>
         <strong>{{ order.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
       </li>

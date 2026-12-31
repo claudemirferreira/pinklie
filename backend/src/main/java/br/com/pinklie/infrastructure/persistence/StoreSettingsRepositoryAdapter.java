@@ -1,8 +1,11 @@
 package br.com.pinklie.infrastructure.persistence;
 
+import br.com.pinklie.domain.model.StoreSettings;
 import br.com.pinklie.domain.repository.StoreSettingsRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
 
 @Component
 public class StoreSettingsRepositoryAdapter implements StoreSettingsRepository {
@@ -11,6 +14,47 @@ public class StoreSettingsRepositoryAdapter implements StoreSettingsRepository {
 
     public StoreSettingsRepositoryAdapter(SpringDataStoreSettingsRepository repository) {
         this.repository = repository;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public StoreSettings get() {
+        StoreSettingsEntity entity = settings().orElse(null);
+        if (entity == null) {
+            return new StoreSettings(
+                    BigDecimal.valueOf(50000, 2),
+                    BigDecimal.valueOf(2500, 2),
+                    2,
+                    "5592999999999",
+                    true,
+                    true,
+                    true
+            );
+        }
+        return new StoreSettings(
+                BigDecimal.valueOf(entity.getMinOrderCents(), 2),
+                BigDecimal.valueOf(entity.getManausShippingCents(), 2),
+                entity.getManausDeadlineDays(),
+                entity.getWhatsappNumber(),
+                entity.isPixEnabled(),
+                entity.isCardEnabled(),
+                entity.isBoletoEnabled()
+        );
+    }
+
+    @Override
+    @Transactional
+    public void save(StoreSettings settings) {
+        StoreSettingsEntity entity = repository.findAll().stream().findFirst()
+                .orElseThrow(() -> new IllegalStateException("Configuração da loja não encontrada"));
+        entity.setMinOrderCents(settings.minOrder().movePointRight(2).intValueExact());
+        entity.setManausShippingCents(settings.manausShipping().movePointRight(2).intValueExact());
+        entity.setManausDeadlineDays(settings.manausDeadlineDays());
+        entity.setWhatsappNumber(settings.whatsappNumber());
+        entity.setPixEnabled(settings.pixEnabled());
+        entity.setCardEnabled(settings.cardEnabled());
+        entity.setBoletoEnabled(settings.boletoEnabled());
+        repository.save(entity);
     }
 
     @Override
