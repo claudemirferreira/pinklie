@@ -34,7 +34,7 @@ public class SecurityConfig {
                         .accessDeniedHandler((request, response, exception) -> response.setStatus(HttpStatus.FORBIDDEN.value())))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/error").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/catalog/**", "/uploads/**", "/api/cart", "/api/store/contact").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/catalog/**", "/uploads/**", "/api/cart", "/api/store/contact", "/api/store/rules").permitAll()
                         .requestMatchers("/api/cart/**", "/api/orders/whatsapp", "/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/shipping/quote").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")

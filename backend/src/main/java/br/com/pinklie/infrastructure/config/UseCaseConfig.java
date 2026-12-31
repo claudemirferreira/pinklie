@@ -36,6 +36,7 @@ import br.com.pinklie.application.usecase.ListAdminOrdersUseCase;
 import br.com.pinklie.application.usecase.ListAdminProductsUseCase;
 import br.com.pinklie.application.usecase.ListMyOrdersUseCase;
 import br.com.pinklie.application.usecase.GetStoreContactUseCase;
+import br.com.pinklie.application.usecase.GetStoreRulesUseCase;
 import br.com.pinklie.application.usecase.SearchCustomersUseCase;
 import br.com.pinklie.application.usecase.SetProductActivationUseCase;
 import br.com.pinklie.application.usecase.UpdateProductUseCase;
@@ -245,6 +246,11 @@ public class UseCaseConfig {
     @Bean
     GetStoreContactUseCase getStoreContactUseCase(StoreSettingsRepository storeSettingsRepository) {
         return new GetStoreContactUseCase(storeSettingsRepository);
+    }
+
+    @Bean
+    GetStoreRulesUseCase getStoreRulesUseCase(StoreSettingsRepository storeSettingsRepository) {
+        return new GetStoreRulesUseCase(storeSettingsRepository);
     }
 
     @Bean

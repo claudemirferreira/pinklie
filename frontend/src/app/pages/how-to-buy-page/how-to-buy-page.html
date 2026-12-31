@@ -1,0 +1,30 @@
+<h1>Como comprar</h1>
+<p>As regras do atacado Pinklie para comprar sem dúvida.</p>
+
+@if (rules(); as current) {
+  <ul class="rules">
+    @if (current.publicWholesalePrice) {
+      <li>O preço de atacado é público. Não precisa entrar para ver o valor.</li>
+    }
+    <li>O cadastro aceita CPF ou CNPJ.</li>
+    @if (current.immediatePurchase) {
+      <li>A conta libera a compra na hora, sem aprovação da equipe.</li>
+    }
+    <li>O pedido mínimo é {{ current.minOrder | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }} em produtos. O frete não entra no mínimo.</li>
+    <li>O pedido pode fechar no site ou no WhatsApp.</li>
+    <li>A entrega do site é somente em {{ current.deliveryCity }}.</li>
+    <li>
+      Pagamento: {{ paymentSummary(current.paymentMethods) }}.
+    </li>
+  </ul>
+}
+
+@if (message()) {
+  <p class="error">{{ message() }}</p>
+}
+
+<p>
+  <a routerLink="/catalogo">Ver o catálogo</a>
+  ·
+  <a routerLink="/cadastro">Criar conta</a>
+</p>
