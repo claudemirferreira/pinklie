@@ -1,0 +1,18 @@
+<h1>Meus pedidos</h1>
+
+@if (message()) {
+  <p class="error">{{ message() }}</p>
+} @else if (loaded() && orders().length === 0) {
+  <p>Você ainda não tem pedidos nesta conta.</p>
+} @else {
+  <ul>
+    @for (order of orders(); track order.orderNumber) {
+      <li>
+        <a [routerLink]="['/conta/pedidos', order.orderNumber]">{{ order.orderNumber }}</a>
+        <span>{{ statusLabel(order.status) }} · {{ channelLabel(order.channel) }}</span>
+        <span>{{ order.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+        <strong>{{ order.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+      </li>
+    }
+  </ul>
+}

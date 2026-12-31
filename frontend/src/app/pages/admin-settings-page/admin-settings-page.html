@@ -1,0 +1,14 @@
+<h1>Configurações</h1>
+<form (ngSubmit)="save()">
+  <label>Pedido mínimo <input name="minOrder" type="number" min="0.01" step="0.01" [(ngModel)]="settings.minOrder" /></label>
+  <label>Frete de Manaus <input name="shipping" type="number" min="0" step="0.01" [(ngModel)]="settings.manausShipping" /></label>
+  <label>Prazo em dias <input name="deadline" type="number" min="1" [(ngModel)]="settings.manausDeadlineDays" /></label>
+  <label>WhatsApp <input name="whatsapp" [(ngModel)]="settings.whatsappNumber" /></label>
+  <label class="check"><input name="pix" type="checkbox" [(ngModel)]="settings.pixEnabled" /> PIX</label>
+  <label class="check"><input name="card" type="checkbox" [(ngModel)]="settings.cardEnabled" /> Cartão</label>
+  <label class="check"><input name="boleto" type="checkbox" [(ngModel)]="settings.boletoEnabled" /> Boleto</label>
+  <button type="submit">Salvar</button>
+</form>
+@if (message()) {
+  <p class="message">{{ message() }}</p>
+}

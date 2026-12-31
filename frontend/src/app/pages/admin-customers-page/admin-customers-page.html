@@ -1,0 +1,21 @@
+<h1>Clientes</h1>
+<form (ngSubmit)="search()">
+  <input name="query" [(ngModel)]="query" placeholder="Nome, CPF, CNPJ ou WhatsApp" />
+  <button type="submit">Buscar</button>
+</form>
+
+@if (message()) {
+  <p class="error">{{ message() }}</p>
+} @else if (customers().length === 0) {
+  <p>Nenhuma cliente encontrada.</p>
+} @else {
+  <ul>
+    @for (customer of customers(); track customer.id) {
+      <li>
+        <a [routerLink]="['/admin/clientes', customer.id]">{{ customer.name }}</a>
+        <span>{{ customer.documentType }} {{ customer.document }}</span>
+        <span>{{ customer.whatsapp }}</span>
+      </li>
+    }
+  </ul>
+}

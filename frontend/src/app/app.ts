@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { WhatsAppFabComponent } from './components/whatsapp-fab/whatsapp-fab';
 import { AuthService } from './core/auth.service';
 
 @Component({
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, WhatsAppFabComponent],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

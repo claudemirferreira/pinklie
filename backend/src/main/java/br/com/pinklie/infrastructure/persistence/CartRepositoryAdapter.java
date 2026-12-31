@@ -136,6 +136,16 @@ public class CartRepositoryAdapter implements CartRepository {
         return cartRepository.findDetailedById(cartId).map(this::toDomain);
     }
 
+    @Override
+    @Transactional
+    public Cart clearItems(UUID cartId) {
+        CartEntity cart = reload(cartId);
+        cart.getItems().clear();
+        cart.touch();
+        cartRepository.save(cart);
+        return toDomain(reload(cartId));
+    }
+
     private CartEntity reload(UUID cartId) {
         return cartRepository.findDetailedById(cartId).orElseThrow();
     }

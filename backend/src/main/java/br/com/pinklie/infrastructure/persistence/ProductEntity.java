@@ -44,11 +44,11 @@ public class ProductEntity {
     @Column(nullable = false)
     private boolean active;
 
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product", cascade = jakarta.persistence.CascadeType.ALL)
     @OrderBy("sortOrder ASC")
     private Set<ProductImageEntity> images = new LinkedHashSet<>();
 
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product", cascade = jakarta.persistence.CascadeType.ALL)
     private Set<ProductVariantEntity> variants = new LinkedHashSet<>();
 
     public UUID getId() {
@@ -89,5 +89,37 @@ public class ProductEntity {
 
     public Set<ProductVariantEntity> getVariants() {
         return variants;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public void setCategory(CategoryEntity category) {
+        this.category = category;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setSlug(String slug) {
+        this.slug = slug;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setWholesalePrice(BigDecimal wholesalePrice) {
+        this.wholesalePrice = wholesalePrice;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }

@@ -5,6 +5,14 @@
     <a routerLink="/sacola">Sacola</a>
     @if (auth.user(); as user) {
       <span>{{ user.name }}</span>
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin/pedidos">Pedidos</a>
+        <a routerLink="/admin/produtos">Produtos</a>
+        <a routerLink="/admin/clientes">Clientes</a>
+        <a routerLink="/admin/configuracoes">Configurações</a>
+      } @else {
+        <a routerLink="/conta/pedidos">Meus pedidos</a>
+      }
       <button type="button" (click)="logout()">Sair</button>
     } @else {
       <a routerLink="/entrar">Entrar</a>
@@ -15,3 +23,4 @@
 <main>
   <router-outlet />
 </main>
+<app-whatsapp-fab />

@@ -1,0 +1,18 @@
+<div class="heading">
+  <h1>Produtos</h1>
+  <a routerLink="/admin/produtos/novo">Novo produto</a>
+</div>
+
+@if (message()) {
+  <p class="error">{{ message() }}</p>
+} @else {
+  <ul>
+    @for (product of products(); track product.id) {
+      <li>
+        <a [routerLink]="['/admin/produtos', product.id]">{{ product.name }}</a>
+        <span>{{ product.code }} · {{ product.active ? 'Ativo' : 'Inativo' }}</span>
+        <strong>{{ product.wholesalePrice | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+      </li>
+    }
+  </ul>
+}

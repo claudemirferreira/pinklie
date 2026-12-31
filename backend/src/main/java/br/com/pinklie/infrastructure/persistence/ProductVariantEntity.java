@@ -56,4 +56,31 @@ public class ProductVariantEntity {
     public int getStock() {
         return stock;
     }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
+    public void setSku(String sku) {
+        this.sku = sku;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
+    }
+
+    public static ProductVariantEntity create(ProductEntity product, String sku, String color, String size, int stock) {
+        ProductVariantEntity entity = new ProductVariantEntity();
+        entity.id = UUID.randomUUID();
+        entity.product = product;
+        entity.sku = sku;
+        entity.color = color;
+        entity.size = size;
+        entity.stock = stock;
+        return entity;
+    }
 }

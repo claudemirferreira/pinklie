@@ -1,0 +1,37 @@
+<a routerLink="/admin/clientes">Voltar às clientes</a>
+
+@if (customer(); as current) {
+  <h1>{{ current.name }}</h1>
+  <p>{{ current.email }} · {{ current.whatsapp }}</p>
+  <p>{{ current.documentType }} {{ current.document }}</p>
+
+  <h2>Endereços</h2>
+  @if (current.addresses.length === 0) {
+    <p>Nenhum endereço cadastrado.</p>
+  } @else {
+    <ul>
+      @for (address of current.addresses; track address.id) {
+        <li>{{ address.street }}, {{ address.number }} — {{ address.neighborhood }}, {{ address.city }}/{{ address.state }}</li>
+      }
+    </ul>
+  }
+
+  <h2>Pedidos</h2>
+  @if (current.orders.length === 0) {
+    <p>Esta cliente ainda não tem pedidos.</p>
+  } @else {
+    <ul>
+      @for (order of current.orders; track order.orderNumber) {
+        <li>
+          <span>{{ order.orderNumber }} · {{ order.status }} · {{ order.channel }}</span>
+          <span>{{ order.createdAt | date: 'dd/MM/yyyy' }}</span>
+          <strong>{{ order.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+        </li>
+      }
+    </ul>
+  }
+}
+
+@if (message()) {
+  <p class="error">{{ message() }}</p>
+}

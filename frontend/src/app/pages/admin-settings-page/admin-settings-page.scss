@@ -1,0 +1,36 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid #e4cdd6;
+  border-radius: 10px;
+}
+
+.check {
+  flex-direction: row;
+  align-items: center;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px;
+  background: #b4235a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.message {
+  color: #5c4450;
+}

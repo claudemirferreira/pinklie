@@ -1,0 +1,47 @@
+<a routerLink="/conta/pedidos">Voltar aos pedidos</a>
+
+@if (order(); as current) {
+  <h1>Pedido {{ current.orderNumber }}</h1>
+  <p>{{ statusLabel(current.status) }} · {{ channelLabel(current.channel) }}</p>
+  <p>{{ current.createdAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+
+  <section>
+    <h2>Itens</h2>
+    <ul>
+      @for (item of current.items; track item.productName + item.color + item.size) {
+        <li>
+          <div>
+            <strong>{{ item.productName }}</strong>
+            <p>{{ item.color }} · {{ item.size }} · {{ item.quantity }} un.</p>
+          </div>
+          <span>{{ item.unitPrice | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Pagamento</h2>
+    <p>{{ paymentLabel(current) }}</p>
+    <p>Subtotal: {{ current.subtotal | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+    <p>Frete: {{ current.shipping | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+    <p class="total">Total: {{ current.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+    @if (current.status === 'AWAITING_PAYMENT') {
+      <a class="pay" [routerLink]="['/pedido', current.orderNumber, 'pagamento']">Pagar agora</a>
+    }
+  </section>
+
+  <section>
+    <h2>Entrega</h2>
+    @if (current.street) {
+      <p>{{ current.street }}, {{ current.number }} — {{ current.neighborhood }}</p>
+      <p>{{ current.city }}/{{ current.state }} · CEP {{ current.cep }}</p>
+    } @else {
+      <p>O endereço será confirmado com a loja.</p>
+    }
+  </section>
+}
+
+@if (message()) {
+  <p class="error">{{ message() }}</p>
+}

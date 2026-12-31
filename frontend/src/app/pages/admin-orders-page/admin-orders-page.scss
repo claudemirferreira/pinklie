@@ -1,0 +1,53 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: end;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filters select,
+.filters button {
+  padding: 8px 10px;
+}
+
+.filters button {
+  border: 0;
+  border-radius: 999px;
+  background: #b4235a;
+  color: #fff;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+a {
+  color: #b4235a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.error {
+  color: #8a2048;
+}

@@ -1,0 +1,76 @@
+.methods {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.methods button,
+.pay,
+.ghost {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.methods button {
+  background: #f6e6ec;
+  color: #5c4450;
+}
+
+.methods button.active,
+.pay {
+  background: #b4235a;
+  color: #fff;
+}
+
+.ghost {
+  background: #f6e6ec;
+  color: #5c4450;
+  margin-right: 8px;
+}
+
+.actions {
+  margin: 12px 0 16px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 20px;
+}
+
+.qr {
+  display: block;
+  width: 220px;
+  height: 220px;
+  margin: 8px 0 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid #e4cdd6;
+  border-radius: 10px;
+}
+
+.result {
+  margin-top: 16px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 16px;
+}
+
+code {
+  display: block;
+  word-break: break-all;
+}
+
+.error {
+  color: #8a2048;
+}

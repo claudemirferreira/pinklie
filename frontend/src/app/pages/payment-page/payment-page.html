@@ -1,0 +1,68 @@
+<h1>Pedido {{ orderNumber }}</h1>
+
+@if (order(); as current) {
+  <p>Total: {{ current.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+
+  @if (current.status === 'PAID') {
+    <p>Pagamento aprovado.</p>
+  } @else if (current.status === 'CANCELLED') {
+    <p>Pedido expirado. O estoque foi devolvido.</p>
+  } @else {
+    <p>O pedido está aguardando pagamento.</p>
+    <div class="methods">
+      @if (current.pixEnabled) {
+        <button type="button" [class.active]="method() === 'PIX'" (click)="choose('PIX')">PIX</button>
+      }
+      @if (current.cardEnabled) {
+        <button type="button" [class.active]="method() === 'CARD'" (click)="choose('CARD')">Cartão</button>
+      }
+      @if (current.boletoEnabled) {
+        <button type="button" [class.active]="method() === 'BOLETO'" (click)="choose('BOLETO')">Boleto</button>
+      }
+    </div>
+
+    @if (method() === 'CARD') {
+      <label>Token do cartão
+        <input name="cardToken" [(ngModel)]="cardToken" [placeholder]="current.sandbox ? 'tok_sandbox_approved' : 'Token gerado pelo Mercado Pago'" />
+      </label>
+      @if (current.sandbox) {
+        <p>Neste ambiente o cartão usa token do gateway. Número e CVV não são gravados.</p>
+        <button type="button" class="ghost" (click)="cardToken = 'tok_rejected'; pay()">Simular cartão recusado</button>
+      }
+    }
+
+    <div class="actions">
+      <button type="button" class="pay" (click)="pay()">Pagar</button>
+    </div>
+  }
+
+  @if (current.status !== 'CANCELLED') {
+    @if (payment(); as currentPayment) {
+      @if (currentPayment.status === 'REJECTED') {
+        <p>Cartão recusado. O pedido continua aguardando pagamento.</p>
+      }
+      @if (currentPayment.method === 'PIX' && currentPayment.qrCode) {
+        <section class="result">
+          <h2>PIX</h2>
+          @if (qrImage(); as image) {
+            <img class="qr" [src]="image" alt="QR Code PIX" />
+          }
+          <p>Copia e cola:</p>
+          <code>{{ currentPayment.qrCode }}</code>
+        </section>
+      }
+      @if (currentPayment.method === 'BOLETO' && currentPayment.digitableLine) {
+        <section class="result">
+          <h2>Boleto</h2>
+          <p>Linha digitável:</p>
+          <code>{{ currentPayment.digitableLine }}</code>
+        </section>
+      }
+    }
+  }
+}
+
+@if (message()) {
+  <p class="error">{{ message() }}</p>
+}
+<a class="back" routerLink="/catalogo">Voltar ao catálogo</a>

@@ -1,11 +1,25 @@
 <h1>Checkout</h1>
 @if (user(); as customer) {
-  <p>Conta ativa de {{ customer.name }}. A compra está liberada.</p>
+  <p>Conta ativa de {{ customer.name }}.</p>
 }
-@if (allowed()) {
-  <p>O pedido pode avançar. Endereço, frete e pagamento entram nas próximas etapas.</p>
+@if (cart(); as current) {
+  <p>Subtotal dos produtos: {{ current.subtotal | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
 }
+
+<app-address-form (submitted)="calculateShipping($event)" />
+
+@if (quote(); as shipping) {
+  <app-shipping-option [quote]="shipping" />
+  @if (cart(); as current) {
+    <p class="total">Total: {{ current.subtotal + shipping.shipping | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+  }
+  <button type="button" class="confirm" [disabled]="submitting()" (click)="confirm()">Confirmar pedido</button>
+}
+
 @if (message()) {
-  <p>{{ message() }}</p>
+  <p class="error">{{ message() }}</p>
+}
+@if (whatsappHint()) {
+  <p>No MVP a entrega pelo site é somente em Manaus. Fale conosco pelo WhatsApp para outras cidades.</p>
 }
 <a routerLink="/sacola">Voltar à sacola</a>
