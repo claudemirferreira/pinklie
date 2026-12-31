@@ -25,6 +25,10 @@ public interface OrderRepository {
 
     List<AdminOrder> findAdminOrders(String status, String channel);
 
+    List<AdminOrder> findCustomerOrders(UUID userId);
+
+    Optional<AdminOrder> findCustomerOrder(String orderNumber, UUID userId);
+
     AdminOrder updateWhatsAppOrder(UUID id, Integer shippingCents, String paymentMethod, List<ItemQuantity> items);
 
     AdminOrder confirmWhatsAppOrder(UUID id, boolean paymentAlreadyReceived, Integer shippingCents);

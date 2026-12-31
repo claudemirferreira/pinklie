@@ -132,6 +132,18 @@ public class OrderRepositoryAdapter implements OrderRepository {
 
     @Override
     @Transactional(readOnly = true)
+    public List<AdminOrder> findCustomerOrders(UUID userId) {
+        return orderRepository.findDetailedByUserId(userId).stream().map(this::toAdminOrder).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public java.util.Optional<AdminOrder> findCustomerOrder(String orderNumber, UUID userId) {
+        return orderRepository.findDetailedByOrderNumberAndUserId(orderNumber, userId).map(this::toAdminOrder);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<AdminOrder> findAdminOrders(String status, String channel) {
         String normalizedStatus = blankToNull(status);
         String normalizedChannel = blankToNull(channel);

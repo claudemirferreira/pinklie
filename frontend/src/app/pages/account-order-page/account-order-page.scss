@@ -1,0 +1,42 @@
+a {
+  color: #b4235a;
+}
+
+section {
+  margin-top: 20px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.total {
+  font-weight: 700;
+}
+
+.pay {
+  display: inline-block;
+  margin-top: 8px;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #b4235a;
+  color: #fff;
+  text-decoration: none;
+}
+
+.error {
+  color: #8a2048;
+}

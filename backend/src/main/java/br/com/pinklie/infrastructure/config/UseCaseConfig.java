@@ -24,6 +24,8 @@ import br.com.pinklie.application.usecase.CancelOrderUseCase;
 import br.com.pinklie.application.usecase.ConfirmWhatsAppOrderUseCase;
 import br.com.pinklie.application.usecase.CreateWhatsAppOrderUseCase;
 import br.com.pinklie.application.usecase.GetAdminOrderUseCase;
+import br.com.pinklie.application.usecase.GetMyOrderUseCase;
+import br.com.pinklie.application.usecase.ListMyOrdersUseCase;
 import br.com.pinklie.application.usecase.GetStoreContactUseCase;
 import br.com.pinklie.application.usecase.UpdateWhatsAppOrderUseCase;
 import br.com.pinklie.application.usecase.ValidateManausAddressUseCase;
@@ -267,5 +269,15 @@ public class UseCaseConfig {
     @Bean
     CancelOrderUseCase cancelOrderUseCase(OrderRepository orderRepository) {
         return new CancelOrderUseCase(orderRepository);
+    }
+
+    @Bean
+    ListMyOrdersUseCase listMyOrdersUseCase(OrderRepository orderRepository) {
+        return new ListMyOrdersUseCase(orderRepository);
+    }
+
+    @Bean
+    GetMyOrderUseCase getMyOrderUseCase(OrderRepository orderRepository, PaymentRepository paymentRepository) {
+        return new GetMyOrderUseCase(orderRepository, paymentRepository);
     }
 }

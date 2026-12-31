@@ -37,7 +37,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/cart/**", "/api/orders/whatsapp", "/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/shipping/quote").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/checkout", "/api/addresses", "/api/payments", "/api/orders/**").authenticated()
+                        .requestMatchers("/api/checkout", "/api/addresses", "/api/payments", "/api/orders/**", "/api/account/**").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/webhooks/mercadopago").permitAll()
                         .anyRequest().authenticated()
                 )

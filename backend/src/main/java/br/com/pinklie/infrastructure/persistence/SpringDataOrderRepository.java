@@ -30,6 +30,14 @@ public interface SpringDataOrderRepository extends JpaRepository<OrderEntity, UU
     @Query("""
             SELECT DISTINCT o FROM OrderEntity o
             LEFT JOIN FETCH o.items
+            WHERE o.userId = :userId
+            ORDER BY o.createdAt DESC
+            """)
+    List<OrderEntity> findDetailedByUserId(@Param("userId") UUID userId);
+
+    @Query("""
+            SELECT DISTINCT o FROM OrderEntity o
+            LEFT JOIN FETCH o.items
             WHERE o.id = :id
             """)
     Optional<OrderEntity> findDetailedById(@Param("id") UUID id);
