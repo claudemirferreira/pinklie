@@ -24,7 +24,8 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.GET, "/api/catalog/**", "/uploads/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/catalog/**", "/uploads/**", "/api/cart").permitAll()
+                        .requestMatchers("/api/cart/**", "/api/checkout", "/api/orders/whatsapp").permitAll()
                         .anyRequest().authenticated()
                 );
         return http.build();
@@ -38,6 +39,7 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(List.of(allowedOrigin));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
+        configuration.setExposedHeaders(List.of("X-Cart-Token"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;

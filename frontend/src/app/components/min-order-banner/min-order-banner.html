@@ -1,0 +1,9 @@
+@if (reached()) {
+  <p class="ok">Mínimo de {{ minOrder() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }} atingido.</p>
+} @else {
+  <p class="warn">
+    Faltam {{ missing() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+    para o mínimo de {{ minOrder() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}.
+    Frete não entra nesse valor.
+  </p>
+}

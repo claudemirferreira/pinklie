@@ -70,7 +70,6 @@ export class VariantPickerComponent {
       return;
     }
     this.add.emit({ variant, quantity: this.quantity() });
-    this.message.set('Peça adicionada à sacola.');
   }
 
   private clampQuantity(): void {

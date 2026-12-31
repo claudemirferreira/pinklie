@@ -1,0 +1,40 @@
+package br.com.pinklie.api;
+
+import br.com.pinklie.application.exception.CartItemNotFoundException;
+import br.com.pinklie.application.exception.InsufficientStockException;
+import br.com.pinklie.application.exception.MinOrderNotReachedException;
+import br.com.pinklie.application.exception.VariantUnavailableException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.Map;
+
+@RestControllerAdvice
+public class ApiExceptionHandler {
+
+    @ExceptionHandler(InsufficientStockException.class)
+    ResponseEntity<Map<String, Object>> stock(InsufficientStockException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", exception.getMessage()));
+    }
+
+    @ExceptionHandler({CartItemNotFoundException.class, VariantUnavailableException.class})
+    ResponseEntity<Map<String, Object>> notFound(RuntimeException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", exception.getMessage()));
+    }
+
+    @ExceptionHandler(MinOrderNotReachedException.class)
+    ResponseEntity<Map<String, Object>> minOrder(MinOrderNotReachedException exception) {
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Map.of(
+                "message", exception.getMessage(),
+                "missingToMinOrder", exception.missingToMinOrder()
+        ));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ResponseEntity<Map<String, Object>> validation(MethodArgumentNotValidException exception) {
+        return ResponseEntity.badRequest().body(Map.of("message", "Dados inválidos"));
+    }
+}

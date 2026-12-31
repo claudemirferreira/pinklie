@@ -16,6 +16,9 @@
       <p class="price">{{ item.wholesalePrice | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
       <p class="description">{{ item.description }}</p>
       <app-variant-picker [variants]="item.variants" (add)="addToCart($event)" />
+      @if (cartError()) {
+        <p class="error">{{ cartError() }}</p>
+      }
     </div>
   </article>
 }
