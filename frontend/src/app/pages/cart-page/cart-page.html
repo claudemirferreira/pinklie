@@ -1,0 +1,53 @@
+<h1>Sacola</h1>
+
+@if (loading()) {
+  <p>Carregando sacola...</p>
+} @else if (!cart() || cart()!.items.length === 0) {
+  <p>Sua sacola está vazia.</p>
+  <a routerLink="/catalogo">Voltar ao catálogo</a>
+} @else if (cart(); as current) {
+  <app-min-order-banner
+    [missing]="current.missingToMinOrder"
+    [reached]="current.minOrderReached"
+    [minOrder]="current.minOrder"
+  />
+
+  <ul class="items">
+    @for (item of current.items; track item.id + '-' + item.quantity) {
+      <li>
+        <div>
+          <a [routerLink]="['/produto', item.slug]">{{ item.productName }}</a>
+          <p>{{ item.color }} · {{ item.size }}</p>
+          <p>{{ item.unitPrice | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+        </div>
+        <label>
+          Quantidade
+          <input
+            type="number"
+            min="0"
+            [max]="item.stock"
+            [value]="item.quantity"
+            (change)="changeQuantity(item, +$any($event.target).value)"
+          />
+        </label>
+        <strong>{{ item.lineTotal | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+        <button type="button" (click)="remove(item)">Remover</button>
+      </li>
+    }
+  </ul>
+
+  <p class="subtotal">Subtotal: {{ current.subtotal | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+
+  <div class="actions">
+    <button type="button" [disabled]="!current.minOrderReached" (click)="closeOnSite(current)">
+      Fechar no site
+    </button>
+    <button type="button" class="ghost" [disabled]="!current.minOrderReached" (click)="closeOnWhatsApp(current)">
+      Enviar pelo WhatsApp
+    </button>
+  </div>
+}
+
+@if (message()) {
+  <p class="message">{{ message() }}</p>
+}

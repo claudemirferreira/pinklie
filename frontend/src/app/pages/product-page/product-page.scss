@@ -31,6 +31,10 @@ h1 {
   line-height: 1.5;
 }
 
+.error {
+  color: #8a2048;
+}
+
 @media (max-width: 800px) {
   .detail {
     grid-template-columns: 1fr;

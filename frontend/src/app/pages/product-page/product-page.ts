@@ -1,9 +1,10 @@
 import { CurrencyPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProductGalleryComponent } from '../../components/product-gallery/product-gallery';
 import { VariantPickerComponent } from '../../components/variant-picker/variant-picker';
+import { CartService } from '../../core/cart.service';
 import { ProductDetail, ProductVariant } from '../../core/catalog.models';
 import { CatalogService } from '../../core/catalog.service';
 
@@ -15,11 +16,14 @@ import { CatalogService } from '../../core/catalog.service';
 })
 export class ProductPage {
   private readonly catalog = inject(CatalogService);
+  private readonly cart = inject(CartService);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   readonly product = signal<ProductDetail | null>(null);
   readonly notFound = signal(false);
   readonly loading = signal(true);
+  readonly cartError = signal('');
 
   constructor() {
     this.route.paramMap.subscribe((params) => {
@@ -41,23 +45,12 @@ export class ProductPage {
   }
 
   addToCart(event: { variant: ProductVariant; quantity: number }): void {
-    const product = this.product();
-    if (!product) {
-      return;
-    }
-    const key = 'pinklie.cart';
-    const current = JSON.parse(localStorage.getItem(key) ?? '[]') as Array<Record<string, unknown>>;
-    current.push({
-      productId: product.id,
-      slug: product.slug,
-      name: product.name,
-      variantId: event.variant.id,
-      sku: event.variant.sku,
-      color: event.variant.color,
-      size: event.variant.size,
-      quantity: event.quantity,
-      wholesalePrice: product.wholesalePrice,
+    this.cartError.set('');
+    this.cart.addItem(event.variant.id, event.quantity).subscribe({
+      next: () => void this.router.navigate(['/sacola']),
+      error: (error: HttpErrorResponse) => {
+        this.cartError.set(error.error?.message ?? 'Não foi possível adicionar a peça.');
+      },
     });
-    localStorage.setItem(key, JSON.stringify(current));
   }
 }

@@ -23,3 +23,5 @@ spring:
 pinklie:
   cors:
     allowed-origin: ${APP_CORS_ORIGIN:http://localhost:4200}
+  jwt:
+    secret: ${JWT_SECRET:pinklie-dev-jwt-secret-change-me-32b}

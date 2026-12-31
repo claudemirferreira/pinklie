@@ -33,6 +33,10 @@ public class ProductVariantEntity {
     @Column(nullable = false)
     private int stock;
 
+    public ProductEntity getProduct() {
+        return product;
+    }
+
     public UUID getId() {
         return id;
     }

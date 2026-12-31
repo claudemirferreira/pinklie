@@ -1,11 +1,25 @@
 package br.com.pinklie.infrastructure.config;
 
+import br.com.pinklie.application.usecase.AddCartItemUseCase;
+import br.com.pinklie.application.usecase.AssertMinOrderUseCase;
+import br.com.pinklie.application.usecase.GetCartUseCase;
 import br.com.pinklie.application.usecase.GetProductDetailUseCase;
 import br.com.pinklie.application.usecase.ListActiveProductsUseCase;
 import br.com.pinklie.application.usecase.ListCatalogFiltersUseCase;
+import br.com.pinklie.application.usecase.LoginUseCase;
+import br.com.pinklie.application.usecase.MergeCartUseCase;
+import br.com.pinklie.application.usecase.RegisterCustomerUseCase;
+import br.com.pinklie.application.usecase.RemoveCartItemUseCase;
 import br.com.pinklie.application.usecase.SearchCatalogUseCase;
+import br.com.pinklie.application.usecase.UpdateCartItemUseCase;
+import br.com.pinklie.domain.repository.CartRepository;
 import br.com.pinklie.domain.repository.CategoryRepository;
 import br.com.pinklie.domain.repository.ProductRepository;
+import br.com.pinklie.domain.repository.StoreSettingsRepository;
+import br.com.pinklie.domain.repository.UserRepository;
+import br.com.pinklie.domain.repository.VariantOfferRepository;
+import br.com.pinklie.domain.security.PasswordHasher;
+import br.com.pinklie.domain.security.TokenIssuer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -30,5 +44,69 @@ public class UseCaseConfig {
     @Bean
     ListCatalogFiltersUseCase listCatalogFiltersUseCase(CategoryRepository categoryRepository) {
         return new ListCatalogFiltersUseCase(categoryRepository);
+    }
+
+    @Bean
+    GetCartUseCase getCartUseCase(CartRepository cartRepository, StoreSettingsRepository storeSettingsRepository) {
+        return new GetCartUseCase(cartRepository, storeSettingsRepository);
+    }
+
+    @Bean
+    AddCartItemUseCase addCartItemUseCase(
+            CartRepository cartRepository,
+            VariantOfferRepository variantOfferRepository,
+            StoreSettingsRepository storeSettingsRepository
+    ) {
+        return new AddCartItemUseCase(cartRepository, variantOfferRepository, storeSettingsRepository);
+    }
+
+    @Bean
+    UpdateCartItemUseCase updateCartItemUseCase(
+            CartRepository cartRepository,
+            VariantOfferRepository variantOfferRepository,
+            StoreSettingsRepository storeSettingsRepository
+    ) {
+        return new UpdateCartItemUseCase(cartRepository, variantOfferRepository, storeSettingsRepository);
+    }
+
+    @Bean
+    RemoveCartItemUseCase removeCartItemUseCase(
+            CartRepository cartRepository,
+            StoreSettingsRepository storeSettingsRepository
+    ) {
+        return new RemoveCartItemUseCase(cartRepository, storeSettingsRepository);
+    }
+
+    @Bean
+    MergeCartUseCase mergeCartUseCase(CartRepository cartRepository, StoreSettingsRepository storeSettingsRepository) {
+        return new MergeCartUseCase(cartRepository, storeSettingsRepository);
+    }
+
+    @Bean
+    AssertMinOrderUseCase assertMinOrderUseCase(
+            CartRepository cartRepository,
+            StoreSettingsRepository storeSettingsRepository
+    ) {
+        return new AssertMinOrderUseCase(cartRepository, storeSettingsRepository);
+    }
+
+    @Bean
+    RegisterCustomerUseCase registerCustomerUseCase(
+            UserRepository userRepository,
+            PasswordHasher passwordHasher,
+            TokenIssuer tokenIssuer,
+            CartRepository cartRepository
+    ) {
+        return new RegisterCustomerUseCase(userRepository, passwordHasher, tokenIssuer, cartRepository);
+    }
+
+    @Bean
+    LoginUseCase loginUseCase(
+            UserRepository userRepository,
+            PasswordHasher passwordHasher,
+            TokenIssuer tokenIssuer,
+            CartRepository cartRepository
+    ) {
+        return new LoginUseCase(userRepository, passwordHasher, tokenIssuer, cartRepository);
     }
 }

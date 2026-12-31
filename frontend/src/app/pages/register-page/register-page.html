@@ -1,0 +1,23 @@
+<section class="auth">
+  <h1>Criar conta</h1>
+  <p>CPF ou CNPJ. A conta libera a compra na hora.</p>
+  <form (ngSubmit)="submit()">
+    <label>Nome <input name="name" [(ngModel)]="name" required /></label>
+    <label>E-mail <input name="email" type="email" [(ngModel)]="email" required /></label>
+    <label>Senha <input name="password" type="password" [(ngModel)]="password" required minlength="8" /></label>
+    <label>WhatsApp <input name="whatsapp" [(ngModel)]="whatsapp" required /></label>
+    <label>
+      Tipo de documento
+      <select name="documentType" [(ngModel)]="documentType">
+        <option value="CPF">CPF</option>
+        <option value="CNPJ">CNPJ</option>
+      </select>
+    </label>
+    <label>Documento <input name="document" [(ngModel)]="document" required /></label>
+    <button type="submit">Cadastrar</button>
+  </form>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  <a routerLink="/entrar">Já tenho conta</a>
+</section>

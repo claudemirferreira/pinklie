@@ -2,6 +2,14 @@
   <a routerLink="/" class="brand">Pinklie</a>
   <nav>
     <a routerLink="/catalogo">Catálogo</a>
+    <a routerLink="/sacola">Sacola</a>
+    @if (auth.user(); as user) {
+      <span>{{ user.name }}</span>
+      <button type="button" (click)="logout()">Sair</button>
+    } @else {
+      <a routerLink="/entrar">Entrar</a>
+      <a routerLink="/cadastro">Cadastro</a>
+    }
   </nav>
 </header>
 <main>
