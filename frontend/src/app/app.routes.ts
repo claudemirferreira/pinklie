@@ -1,5 +1,8 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './core/admin.guard';
 import { authGuard } from './core/auth.guard';
+import { AdminOrderPage } from './pages/admin-order-page/admin-order-page';
+import { AdminOrdersPage } from './pages/admin-orders-page/admin-orders-page';
 import { CartPage } from './pages/cart-page/cart-page';
 import { CatalogPage } from './pages/catalog-page/catalog-page';
 import { CheckoutPage } from './pages/checkout-page/checkout-page';
@@ -17,5 +20,7 @@ export const routes: Routes = [
   { path: 'entrar', component: LoginPage },
   { path: 'checkout', component: CheckoutPage, canActivate: [authGuard] },
   { path: 'pedido/:numero/pagamento', component: PaymentPage, canActivate: [authGuard] },
+  { path: 'admin/pedidos', component: AdminOrdersPage, canActivate: [adminGuard] },
+  { path: 'admin/pedidos/:id', component: AdminOrderPage, canActivate: [adminGuard] },
   { path: '**', redirectTo: '' },
 ];

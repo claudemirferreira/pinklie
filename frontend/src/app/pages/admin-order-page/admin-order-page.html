@@ -1,0 +1,60 @@
+<a routerLink="/admin/pedidos">Voltar aos pedidos</a>
+
+@if (order(); as current) {
+  <h1>Pedido {{ current.orderNumber }}</h1>
+  <p>Status: {{ current.status }} · Canal: {{ current.channel }}</p>
+  <p>{{ current.customerName }} · {{ current.customerWhatsapp }}</p>
+  @if (current.street) {
+    <p>{{ current.street }}, {{ current.number }} — {{ current.neighborhood }}, {{ current.city }}/{{ current.state }}</p>
+  }
+
+  <ul>
+    @for (item of current.items; track item.id) {
+      <li>
+        <div>
+          <strong>{{ item.productName }}</strong>
+          <p>{{ item.color }} · {{ item.size }} · estoque {{ item.stock }}</p>
+        </div>
+        @if (current.status === 'WHATSAPP_PENDING') {
+          <label>
+            Quantidade
+            <input type="number" min="0" [max]="item.quantity + item.stock" [(ngModel)]="quantities[item.id]" />
+          </label>
+        } @else {
+          <span>{{ item.quantity }} un.</span>
+        }
+        <span>{{ item.unitPrice | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</span>
+      </li>
+    }
+  </ul>
+
+  @if (current.status === 'WHATSAPP_PENDING') {
+    <label>Frete
+      <input type="number" min="0" step="0.01" [(ngModel)]="shipping" />
+    </label>
+    <label>Forma de pagamento
+      <select [(ngModel)]="paymentMethod">
+        <option value="PIX">PIX</option>
+        <option value="CARD">Cartão</option>
+        <option value="BOLETO">Boleto</option>
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" [(ngModel)]="paymentAlreadyReceived" />
+      Pagamento já recebido
+    </label>
+    <div class="actions">
+      <button type="button" class="ghost" (click)="save()">Salvar ajustes</button>
+      <button type="button" (click)="confirm()">Confirmar</button>
+      <button type="button" class="ghost" (click)="cancel()">Cancelar pedido</button>
+    </div>
+  } @else {
+    <p>Subtotal: {{ current.subtotal | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+    <p>Frete: {{ current.shipping | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+    <p>Total: {{ current.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+  }
+}
+
+@if (message()) {
+  <p class="error">{{ message() }}</p>
+}

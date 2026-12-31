@@ -8,6 +8,7 @@ import br.com.pinklie.application.exception.IncompleteCepException;
 import br.com.pinklie.application.exception.InsufficientStockException;
 import br.com.pinklie.application.exception.InvalidCredentialsException;
 import br.com.pinklie.application.exception.InvalidPaymentException;
+import br.com.pinklie.application.exception.InvalidOrderException;
 import br.com.pinklie.application.exception.InvalidWebhookException;
 import br.com.pinklie.application.exception.OrderNotFoundException;
 import br.com.pinklie.application.exception.PaymentGatewayException;
@@ -15,6 +16,7 @@ import br.com.pinklie.application.exception.PaymentMethodDisabledException;
 import br.com.pinklie.application.exception.MinOrderNotReachedException;
 import br.com.pinklie.application.exception.RegistrationRejectedException;
 import br.com.pinklie.application.exception.VariantUnavailableException;
+import br.com.pinklie.application.exception.WhatsAppNotConfiguredException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -44,9 +46,14 @@ public class ApiExceptionHandler {
         ));
     }
 
-    @ExceptionHandler({IncompleteCepException.class, EmptyCartException.class, InvalidPaymentException.class, InvalidWebhookException.class})
+    @ExceptionHandler({IncompleteCepException.class, EmptyCartException.class, InvalidPaymentException.class, InvalidWebhookException.class, InvalidOrderException.class})
     ResponseEntity<Map<String, Object>> badRequest(RuntimeException exception) {
         return ResponseEntity.badRequest().body(Map.of("message", exception.getMessage()));
+    }
+
+    @ExceptionHandler(WhatsAppNotConfiguredException.class)
+    ResponseEntity<Map<String, Object>> whatsapp(WhatsAppNotConfiguredException exception) {
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Map.of("message", exception.getMessage()));
     }
 
     @ExceptionHandler(PaymentMethodDisabledException.class)

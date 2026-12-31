@@ -22,7 +22,7 @@ public class OrderEntity {
     @Column(name = "order_number", nullable = false, unique = true)
     private String orderNumber;
 
-    @Column(name = "user_id", nullable = false)
+    @Column(name = "user_id")
     private UUID userId;
 
     @Column(nullable = false)
@@ -43,23 +43,29 @@ public class OrderEntity {
     @Column(name = "deadline_days", nullable = false)
     private int deadlineDays;
 
-    @Column(nullable = false)
     private String cep;
 
-    @Column(nullable = false)
     private String street;
 
-    @Column(nullable = false)
     private String number;
 
-    @Column(nullable = false)
     private String neighborhood;
 
-    @Column(nullable = false)
     private String city;
 
-    @Column(nullable = false)
     private String state;
+
+    @Column(name = "customer_name")
+    private String customerName;
+
+    @Column(name = "customer_whatsapp")
+    private String customerWhatsapp;
+
+    @Column(name = "payment_method")
+    private String paymentMethod;
+
+    @Column(name = "awaiting_payment_at")
+    private OffsetDateTime awaitingPaymentAt;
 
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
@@ -77,6 +83,26 @@ public class OrderEntity {
 
     public String getStatus() {
         return status;
+    }
+
+    public String getChannel() {
+        return channel;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public String getCustomerWhatsapp() {
+        return customerWhatsapp;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public OffsetDateTime getAwaitingPaymentAt() {
+        return awaitingPaymentAt;
     }
 
     public UUID getUserId() {
@@ -189,5 +215,21 @@ public class OrderEntity {
 
     public void setCreatedAt(OffsetDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public void setCustomerWhatsapp(String customerWhatsapp) {
+        this.customerWhatsapp = customerWhatsapp;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public void setAwaitingPaymentAt(OffsetDateTime awaitingPaymentAt) {
+        this.awaitingPaymentAt = awaitingPaymentAt;
     }
 }

@@ -18,6 +18,7 @@ public record StoreOrder(
         String neighborhood,
         String city,
         String state,
+        OffsetDateTime awaitingPaymentAt,
         List<OrderLine> items
 ) {
     public record OrderLine(UUID variantId, int quantity) {

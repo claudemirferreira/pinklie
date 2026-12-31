@@ -38,14 +38,39 @@
 
   <p class="subtotal">Subtotal: {{ current.subtotal | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
 
+  <div class="whatsapp-form">
+    <label>Nome
+      <input name="customerName" [(ngModel)]="customerName" />
+    </label>
+    <label>WhatsApp
+      <input name="whatsapp" [(ngModel)]="whatsapp" />
+    </label>
+    <label>CEP
+      <input name="cep" [(ngModel)]="cep" />
+    </label>
+    <label>Rua
+      <input name="street" [(ngModel)]="street" />
+    </label>
+    <label>Número
+      <input name="number" [(ngModel)]="number" />
+    </label>
+    <label>Bairro
+      <input name="district" [(ngModel)]="district" />
+    </label>
+  </div>
+
   <div class="actions">
     <button type="button" [disabled]="!current.minOrderReached" (click)="closeOnSite(current)">
       Fechar no site
     </button>
-    <button type="button" class="ghost" [disabled]="!current.minOrderReached" (click)="closeOnWhatsApp(current)">
+    <button type="button" class="ghost" [disabled]="!current.minOrderReached || sending()" (click)="closeOnWhatsApp(current)">
       Enviar pelo WhatsApp
     </button>
   </div>
+}
+
+@if (whatsappUrl()) {
+  <p>Pedido criado. <a [href]="whatsappUrl()" target="_blank" rel="noopener">Abrir WhatsApp</a></p>
 }
 
 @if (message()) {

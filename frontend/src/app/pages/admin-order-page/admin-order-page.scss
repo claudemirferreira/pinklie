@@ -1,0 +1,60 @@
+a {
+  color: #b4235a;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li,
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+
+input,
+select {
+  max-width: 220px;
+  padding: 8px;
+  border: 1px solid #e4cdd6;
+  border-radius: 10px;
+}
+
+.check {
+  flex-direction: row;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #b4235a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.ghost {
+  background: #fff;
+  color: #b4235a;
+  border: 1px solid #e4cdd6;
+}
+
+.error {
+  color: #8a2048;
+}

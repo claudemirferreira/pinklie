@@ -40,4 +40,35 @@ public interface SpringDataOrderRepository extends JpaRepository<OrderEntity, UU
             WHERE o.status = :status
             """)
     List<OrderEntity> findDetailedByStatus(@Param("status") String status);
+
+    @Query("""
+            SELECT DISTINCT o FROM OrderEntity o
+            LEFT JOIN FETCH o.items
+            ORDER BY o.createdAt DESC
+            """)
+    List<OrderEntity> findAllDetailed();
+
+    @Query("""
+            SELECT DISTINCT o FROM OrderEntity o
+            LEFT JOIN FETCH o.items
+            WHERE o.status = :status
+            ORDER BY o.createdAt DESC
+            """)
+    List<OrderEntity> findDetailedByStatusOrdered(@Param("status") String status);
+
+    @Query("""
+            SELECT DISTINCT o FROM OrderEntity o
+            LEFT JOIN FETCH o.items
+            WHERE o.channel = :channel
+            ORDER BY o.createdAt DESC
+            """)
+    List<OrderEntity> findDetailedByChannel(@Param("channel") String channel);
+
+    @Query("""
+            SELECT DISTINCT o FROM OrderEntity o
+            LEFT JOIN FETCH o.items
+            WHERE o.status = :status AND o.channel = :channel
+            ORDER BY o.createdAt DESC
+            """)
+    List<OrderEntity> findDetailedByStatusAndChannel(@Param("status") String status, @Param("channel") String channel);
 }

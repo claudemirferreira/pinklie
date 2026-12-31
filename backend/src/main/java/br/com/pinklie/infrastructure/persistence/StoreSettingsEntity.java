@@ -69,4 +69,11 @@ public class StoreSettingsEntity {
     public int getBoletoDueDays() {
         return boletoDueDays;
     }
+
+    @Column(name = "whatsapp_number", nullable = false)
+    private String whatsappNumber;
+
+    public String getWhatsappNumber() {
+        return whatsappNumber;
+    }
 }

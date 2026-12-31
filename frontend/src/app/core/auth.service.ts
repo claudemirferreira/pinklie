@@ -19,6 +19,10 @@ export class AuthService {
     return !!this.token();
   }
 
+  isAdmin(): boolean {
+    return this.user()?.role === 'ADMIN';
+  }
+
   register(payload: RegisterPayload): Observable<AuthResponse> {
     return this.http.post<AuthResponse>('/api/auth/register', payload).pipe(tap((response) => this.persist(response)));
   }

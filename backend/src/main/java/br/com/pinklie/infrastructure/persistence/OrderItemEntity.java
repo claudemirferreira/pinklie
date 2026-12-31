@@ -40,12 +40,36 @@ public class OrderItemEntity {
     @Column(name = "unit_price", nullable = false)
     private BigDecimal unitPrice;
 
+    public UUID getId() {
+        return id;
+    }
+
     public UUID getVariantId() {
         return variantId;
     }
 
+    public String getProductName() {
+        return productName;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
     public int getQuantity() {
         return quantity;
+    }
+
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     public static OrderItemEntity create(

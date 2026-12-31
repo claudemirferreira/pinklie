@@ -19,6 +19,13 @@ import br.com.pinklie.application.usecase.CreatePaymentUseCase;
 import br.com.pinklie.application.usecase.ExpireUnpaidOrdersUseCase;
 import br.com.pinklie.application.usecase.GetOrderPaymentUseCase;
 import br.com.pinklie.application.usecase.HandlePaymentWebhookUseCase;
+import br.com.pinklie.application.service.WhatsAppMessageFormatter;
+import br.com.pinklie.application.usecase.CancelOrderUseCase;
+import br.com.pinklie.application.usecase.ConfirmWhatsAppOrderUseCase;
+import br.com.pinklie.application.usecase.CreateWhatsAppOrderUseCase;
+import br.com.pinklie.application.usecase.GetAdminOrderUseCase;
+import br.com.pinklie.application.usecase.GetStoreContactUseCase;
+import br.com.pinklie.application.usecase.UpdateWhatsAppOrderUseCase;
 import br.com.pinklie.application.usecase.ValidateManausAddressUseCase;
 import br.com.pinklie.domain.payment.PaymentGateway;
 import br.com.pinklie.domain.repository.PaymentRepository;
@@ -211,5 +218,54 @@ public class UseCaseConfig {
             StoreSettingsRepository storeSettingsRepository
     ) {
         return new ExpireUnpaidOrdersUseCase(orderRepository, paymentRepository, storeSettingsRepository);
+    }
+
+    @Bean
+    WhatsAppMessageFormatter whatsAppMessageFormatter() {
+        return new WhatsAppMessageFormatter();
+    }
+
+    @Bean
+    GetStoreContactUseCase getStoreContactUseCase(StoreSettingsRepository storeSettingsRepository) {
+        return new GetStoreContactUseCase(storeSettingsRepository);
+    }
+
+    @Bean
+    CreateWhatsAppOrderUseCase createWhatsAppOrderUseCase(
+            CartRepository cartRepository,
+            OrderRepository orderRepository,
+            StoreSettingsRepository storeSettingsRepository,
+            UserRepository userRepository,
+            ValidateManausAddressUseCase validateManausAddressUseCase,
+            WhatsAppMessageFormatter whatsAppMessageFormatter
+    ) {
+        return new CreateWhatsAppOrderUseCase(
+                cartRepository,
+                orderRepository,
+                storeSettingsRepository,
+                userRepository,
+                validateManausAddressUseCase,
+                whatsAppMessageFormatter
+        );
+    }
+
+    @Bean
+    GetAdminOrderUseCase getAdminOrderUseCase(OrderRepository orderRepository) {
+        return new GetAdminOrderUseCase(orderRepository);
+    }
+
+    @Bean
+    UpdateWhatsAppOrderUseCase updateWhatsAppOrderUseCase(OrderRepository orderRepository) {
+        return new UpdateWhatsAppOrderUseCase(orderRepository);
+    }
+
+    @Bean
+    ConfirmWhatsAppOrderUseCase confirmWhatsAppOrderUseCase(OrderRepository orderRepository) {
+        return new ConfirmWhatsAppOrderUseCase(orderRepository);
+    }
+
+    @Bean
+    CancelOrderUseCase cancelOrderUseCase(OrderRepository orderRepository) {
+        return new CancelOrderUseCase(orderRepository);
     }
 }

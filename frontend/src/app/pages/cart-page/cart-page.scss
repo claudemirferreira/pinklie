@@ -74,6 +74,24 @@ button:disabled {
   color: #8a2048;
 }
 
+.whatsapp-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.whatsapp-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.whatsapp-form input {
+  width: 100%;
+  margin-left: 0;
+}
+
 @media (max-width: 720px) {
   li {
     grid-template-columns: 1fr;

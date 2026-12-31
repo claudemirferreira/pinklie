@@ -29,9 +29,10 @@ public class ExpireUnpaidOrdersUseCase {
         int cancelled = 0;
         for (StoreOrder order : orderRepository.findAwaitingPayment()) {
             Payment payment = paymentRepository.findLatestByOrderId(order.id()).orElse(null);
+            OffsetDateTime start = order.awaitingPaymentAt() == null ? order.createdAt() : order.awaitingPaymentAt();
             OffsetDateTime deadline = payment != null && payment.expiresAt() != null
                     ? payment.expiresAt()
-                    : order.createdAt().plusMinutes(storeSettingsRepository.pixExpiresMinutes());
+                    : start.plusMinutes(storeSettingsRepository.pixExpiresMinutes());
             if (deadline.isAfter(now)) {
                 continue;
             }

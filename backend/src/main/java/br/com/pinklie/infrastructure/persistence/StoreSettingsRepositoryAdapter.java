@@ -61,6 +61,12 @@ public class StoreSettingsRepositoryAdapter implements StoreSettingsRepository {
         return settings().map(StoreSettingsEntity::getBoletoDueDays).orElse(3);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public String whatsappNumber() {
+        return settings().map(StoreSettingsEntity::getWhatsappNumber).orElse("");
+    }
+
     private java.util.Optional<StoreSettingsEntity> settings() {
         return repository.findAll().stream().findFirst();
     }
