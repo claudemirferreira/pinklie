@@ -1,6 +1,7 @@
 package br.com.pinklie.application.usecase;
 
 import br.com.pinklie.application.exception.MinOrderNotReachedException;
+import br.com.pinklie.domain.model.CartIdentity;
 import br.com.pinklie.domain.policy.MinOrderPolicy;
 import br.com.pinklie.domain.repository.CartRepository;
 import br.com.pinklie.domain.repository.StoreSettingsRepository;
@@ -16,8 +17,8 @@ public class AssertMinOrderUseCase {
         this.storeSettingsRepository = storeSettingsRepository;
     }
 
-    public void execute(String anonymousToken) {
-        var cart = cartRepository.getOrCreateAnonymous(anonymousToken);
+    public void execute(CartIdentity identity) {
+        var cart = CartLocator.resolve(cartRepository, identity);
         var result = minOrderPolicy.evaluate(cart.subtotal(), storeSettingsRepository.minOrderCents());
         if (!result.minOrderReached()) {
             throw new MinOrderNotReachedException(result.missingToMinOrder());

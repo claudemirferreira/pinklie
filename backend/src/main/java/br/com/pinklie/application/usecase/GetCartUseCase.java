@@ -1,6 +1,7 @@
 package br.com.pinklie.application.usecase;
 
 import br.com.pinklie.application.dto.CartResponse;
+import br.com.pinklie.domain.model.CartIdentity;
 import br.com.pinklie.domain.policy.MinOrderPolicy;
 import br.com.pinklie.domain.repository.CartRepository;
 import br.com.pinklie.domain.repository.StoreSettingsRepository;
@@ -16,9 +17,9 @@ public class GetCartUseCase {
         this.storeSettingsRepository = storeSettingsRepository;
     }
 
-    public CartResponse execute(String anonymousToken) {
+    public CartResponse execute(CartIdentity identity) {
         return CartMapper.toResponse(
-                cartRepository.getOrCreateAnonymous(anonymousToken),
+                CartLocator.resolve(cartRepository, identity),
                 storeSettingsRepository,
                 minOrderPolicy
         );

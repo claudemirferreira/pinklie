@@ -6,7 +6,9 @@ import br.com.pinklie.application.usecase.GetCartUseCase;
 import br.com.pinklie.application.usecase.GetProductDetailUseCase;
 import br.com.pinklie.application.usecase.ListActiveProductsUseCase;
 import br.com.pinklie.application.usecase.ListCatalogFiltersUseCase;
+import br.com.pinklie.application.usecase.LoginUseCase;
 import br.com.pinklie.application.usecase.MergeCartUseCase;
+import br.com.pinklie.application.usecase.RegisterCustomerUseCase;
 import br.com.pinklie.application.usecase.RemoveCartItemUseCase;
 import br.com.pinklie.application.usecase.SearchCatalogUseCase;
 import br.com.pinklie.application.usecase.UpdateCartItemUseCase;
@@ -14,7 +16,10 @@ import br.com.pinklie.domain.repository.CartRepository;
 import br.com.pinklie.domain.repository.CategoryRepository;
 import br.com.pinklie.domain.repository.ProductRepository;
 import br.com.pinklie.domain.repository.StoreSettingsRepository;
+import br.com.pinklie.domain.repository.UserRepository;
 import br.com.pinklie.domain.repository.VariantOfferRepository;
+import br.com.pinklie.domain.security.PasswordHasher;
+import br.com.pinklie.domain.security.TokenIssuer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -83,5 +88,25 @@ public class UseCaseConfig {
             StoreSettingsRepository storeSettingsRepository
     ) {
         return new AssertMinOrderUseCase(cartRepository, storeSettingsRepository);
+    }
+
+    @Bean
+    RegisterCustomerUseCase registerCustomerUseCase(
+            UserRepository userRepository,
+            PasswordHasher passwordHasher,
+            TokenIssuer tokenIssuer,
+            CartRepository cartRepository
+    ) {
+        return new RegisterCustomerUseCase(userRepository, passwordHasher, tokenIssuer, cartRepository);
+    }
+
+    @Bean
+    LoginUseCase loginUseCase(
+            UserRepository userRepository,
+            PasswordHasher passwordHasher,
+            TokenIssuer tokenIssuer,
+            CartRepository cartRepository
+    ) {
+        return new LoginUseCase(userRepository, passwordHasher, tokenIssuer, cartRepository);
     }
 }

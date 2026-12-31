@@ -46,10 +46,10 @@ public class CartController {
     public ResponseEntity<CartResponse> getCart(
             @RequestHeader(value = "X-Cart-Token", required = false) String cartToken
     ) {
-        String token = resolveToken(cartToken);
+        var identity = CurrentCart.identity(cartToken);
         return ResponseEntity.ok()
-                .header("X-Cart-Token", token)
-                .body(getCartUseCase.execute(token));
+                .header("X-Cart-Token", identity.anonymousToken())
+                .body(getCartUseCase.execute(identity));
     }
 
     @PostMapping("/items")
@@ -57,30 +57,26 @@ public class CartController {
             @RequestHeader(value = "X-Cart-Token", required = false) String cartToken,
             @Valid @RequestBody AddCartItemRequest request
     ) {
-        String token = resolveToken(cartToken);
+        var identity = CurrentCart.identity(cartToken);
         return ResponseEntity.ok()
-                .header("X-Cart-Token", token)
-                .body(addCartItemUseCase.execute(token, request.variantId(), request.quantity()));
+                .header("X-Cart-Token", identity.anonymousToken())
+                .body(addCartItemUseCase.execute(identity, request.variantId(), request.quantity()));
     }
 
     @PatchMapping("/items/{itemId}")
     public CartResponse updateItem(
-            @RequestHeader("X-Cart-Token") String cartToken,
+            @RequestHeader(value = "X-Cart-Token", required = false) String cartToken,
             @PathVariable UUID itemId,
             @Valid @RequestBody UpdateCartItemRequest request
     ) {
-        return updateCartItemUseCase.execute(cartToken, itemId, request.quantity());
+        return updateCartItemUseCase.execute(CurrentCart.identity(cartToken), itemId, request.quantity());
     }
 
     @DeleteMapping("/items/{itemId}")
     public CartResponse removeItem(
-            @RequestHeader("X-Cart-Token") String cartToken,
+            @RequestHeader(value = "X-Cart-Token", required = false) String cartToken,
             @PathVariable UUID itemId
     ) {
-        return removeCartItemUseCase.execute(cartToken, itemId);
-    }
-
-    private String resolveToken(String cartToken) {
-        return cartToken == null || cartToken.isBlank() ? UUID.randomUUID().toString() : cartToken.trim();
+        return removeCartItemUseCase.execute(CurrentCart.identity(cartToken), itemId);
     }
 }

@@ -2,6 +2,7 @@ package br.com.pinklie.application.usecase;
 
 import br.com.pinklie.application.dto.CartResponse;
 import br.com.pinklie.application.exception.CartItemNotFoundException;
+import br.com.pinklie.domain.model.CartIdentity;
 import br.com.pinklie.domain.policy.MinOrderPolicy;
 import br.com.pinklie.domain.repository.CartRepository;
 import br.com.pinklie.domain.repository.StoreSettingsRepository;
@@ -19,8 +20,8 @@ public class RemoveCartItemUseCase {
         this.storeSettingsRepository = storeSettingsRepository;
     }
 
-    public CartResponse execute(String anonymousToken, UUID itemId) {
-        var cart = cartRepository.getOrCreateAnonymous(anonymousToken);
+    public CartResponse execute(CartIdentity identity, UUID itemId) {
+        var cart = CartLocator.resolve(cartRepository, identity);
         boolean exists = cart.items().stream().anyMatch(item -> item.id().equals(itemId));
         if (!exists) {
             throw new CartItemNotFoundException();

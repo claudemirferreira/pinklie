@@ -1,0 +1,38 @@
+.auth {
+  max-width: 420px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 18px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border: 1px solid #e4cdd6;
+  border-radius: 10px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px;
+  background: #b4235a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.error {
+  color: #8a2048;
+}

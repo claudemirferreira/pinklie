@@ -5,7 +5,12 @@ export const cartTokenInterceptor: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith('/api/')) {
     return next(req);
   }
-  return next(req.clone({
-    setHeaders: { 'X-Cart-Token': getOrCreateCartToken() },
-  }));
+  const headers: Record<string, string> = {
+    'X-Cart-Token': getOrCreateCartToken(),
+  };
+  const token = localStorage.getItem('pinklie.token');
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+  return next(req.clone({ setHeaders: headers }));
 };

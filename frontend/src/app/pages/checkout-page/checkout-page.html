@@ -1,0 +1,11 @@
+<h1>Checkout</h1>
+@if (user(); as customer) {
+  <p>Conta ativa de {{ customer.name }}. A compra está liberada.</p>
+}
+@if (allowed()) {
+  <p>O pedido pode avançar. Endereço, frete e pagamento entram nas próximas etapas.</p>
+}
+@if (message()) {
+  <p>{{ message() }}</p>
+}
+<a routerLink="/sacola">Voltar à sacola</a>

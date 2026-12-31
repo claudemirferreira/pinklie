@@ -133,9 +133,24 @@ class CartControllerTest {
     }
 
     @Test
-    void mergeUnitesAnonymousAndUserCartsRespectingStock() {
+    void mergeUnitesAnonymousAndUserCartsRespectingStock() throws Exception {
         String token = "cart-merge-" + UUID.randomUUID();
-        UUID userId = UUID.randomUUID();
+        MvcResult registered = mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "name":"Merge User",
+                                  "email":"merge-%s@email.com",
+                                  "password":"senha-forte",
+                                  "whatsapp":"92999999999",
+                                  "documentType":"CPF",
+                                  "document":"%s"
+                                }
+                                """.formatted(UUID.randomUUID(), uniqueCpf())))
+                .andExpect(status().isCreated())
+                .andReturn();
+        UUID userId = UUID.fromString(com.jayway.jsonpath.JsonPath.read(
+                registered.getResponse().getContentAsString(), "$.user.id"));
         var anonymous = cartRepository.getOrCreateAnonymous(token);
         cartRepository.saveItem(anonymous.id(), UUID.fromString(VARIANT_STOCK_5), 3);
         var userCart = cartRepository.getOrCreateForUser(userId);
@@ -163,8 +178,7 @@ class CartControllerTest {
                 .andExpect(jsonPath("$.minOrderReached").value(false));
 
         mockMvc.perform(post("/api/checkout").header("X-Cart-Token", token))
-                .andExpect(status().isUnprocessableEntity())
-                .andExpect(jsonPath("$.missingToMinOrder").value(360.20));
+                .andExpect(status().isUnauthorized());
         mockMvc.perform(post("/api/orders/whatsapp").header("X-Cart-Token", token))
                 .andExpect(status().isUnprocessableEntity());
     }
@@ -199,5 +213,24 @@ class CartControllerTest {
         var result = new MinOrderPolicy().evaluate(new BigDecimal("480.00"), 50000);
         assertThat(result.minOrderReached()).isFalse();
         assertThat(result.missingToMinOrder()).isEqualByComparingTo("20.00");
+    }
+
+    private String uniqueCpf() {
+        String base = String.format("%09d", java.util.concurrent.ThreadLocalRandom.current().nextInt(1, 1_000_000_000));
+        if (base.chars().distinct().count() == 1) {
+            base = "123456789";
+        }
+        int first = cpfDigit(base, 9);
+        int second = cpfDigit(base + first, 10);
+        return base + first + second;
+    }
+
+    private int cpfDigit(String digits, int length) {
+        int sum = 0;
+        for (int i = 0; i < length; i++) {
+            sum += (digits.charAt(i) - '0') * (length + 1 - i);
+        }
+        int mod = sum % 11;
+        return mod < 2 ? 0 : 11 - mod;
     }
 }

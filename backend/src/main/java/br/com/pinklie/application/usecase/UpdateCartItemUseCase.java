@@ -3,6 +3,7 @@ package br.com.pinklie.application.usecase;
 import br.com.pinklie.application.dto.CartResponse;
 import br.com.pinklie.application.exception.CartItemNotFoundException;
 import br.com.pinklie.application.exception.InsufficientStockException;
+import br.com.pinklie.domain.model.CartIdentity;
 import br.com.pinklie.domain.model.CartItem;
 import br.com.pinklie.domain.policy.MinOrderPolicy;
 import br.com.pinklie.domain.repository.CartRepository;
@@ -28,8 +29,8 @@ public class UpdateCartItemUseCase {
         this.storeSettingsRepository = storeSettingsRepository;
     }
 
-    public CartResponse execute(String anonymousToken, UUID itemId, int quantity) {
-        var cart = cartRepository.getOrCreateAnonymous(anonymousToken);
+    public CartResponse execute(CartIdentity identity, UUID itemId, int quantity) {
+        var cart = CartLocator.resolve(cartRepository, identity);
         CartItem item = cart.items().stream()
                 .filter(cartItem -> cartItem.id().equals(itemId))
                 .findFirst()

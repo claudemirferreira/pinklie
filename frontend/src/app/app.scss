@@ -19,9 +19,15 @@ nav {
   gap: 16px;
 }
 
-nav a {
+nav a,
+nav span,
+nav button {
   color: #5c4450;
   text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
 }
 
 main {

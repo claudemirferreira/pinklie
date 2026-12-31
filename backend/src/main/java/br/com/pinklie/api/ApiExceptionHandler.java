@@ -2,7 +2,9 @@ package br.com.pinklie.api;
 
 import br.com.pinklie.application.exception.CartItemNotFoundException;
 import br.com.pinklie.application.exception.InsufficientStockException;
+import br.com.pinklie.application.exception.InvalidCredentialsException;
 import br.com.pinklie.application.exception.MinOrderNotReachedException;
+import br.com.pinklie.application.exception.RegistrationRejectedException;
 import br.com.pinklie.application.exception.VariantUnavailableException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +33,19 @@ public class ApiExceptionHandler {
                 "message", exception.getMessage(),
                 "missingToMinOrder", exception.missingToMinOrder()
         ));
+    }
+
+    @ExceptionHandler(RegistrationRejectedException.class)
+    ResponseEntity<Map<String, Object>> registration(RegistrationRejectedException exception) {
+        return ResponseEntity.badRequest().body(Map.of(
+                "message", exception.getMessage(),
+                "fields", exception.fields()
+        ));
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    ResponseEntity<Map<String, Object>> credentials(InvalidCredentialsException exception) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", exception.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
