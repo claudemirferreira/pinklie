@@ -13,6 +13,7 @@ import { AccountOrdersPage } from './pages/account-orders-page/account-orders-pa
 import { CartPage } from './pages/cart-page/cart-page';
 import { CatalogPage } from './pages/catalog-page/catalog-page';
 import { CheckoutPage } from './pages/checkout-page/checkout-page';
+import { HowToBuyPage } from './pages/how-to-buy-page/how-to-buy-page';
 import { LoginPage } from './pages/login-page/login-page';
 import { PaymentPage } from './pages/payment-page/payment-page';
 import { ProductPage } from './pages/product-page/product-page';
@@ -26,6 +27,7 @@ export const routes: Routes = [
   { path: 'cadastro', component: RegisterPage },
   { path: 'entrar', component: LoginPage },
   { path: 'checkout', component: CheckoutPage, canActivate: [authGuard] },
+  { path: 'como-comprar', component: HowToBuyPage },
   { path: 'pedido/:numero/pagamento', component: PaymentPage, canActivate: [authGuard] },
   { path: 'conta/pedidos', component: AccountOrdersPage, canActivate: [authGuard] },
   { path: 'conta/pedidos/:numero', component: AccountOrderPage, canActivate: [authGuard] },
