@@ -27,10 +27,6 @@ export class CartService {
       .pipe(tap((cart) => this.cart.set(cart)));
   }
 
-  checkout(): Observable<unknown> {
-    return this.http.post('/api/checkout', {});
-  }
-
   sendWhatsApp(): Observable<unknown> {
     return this.http.post('/api/orders/whatsapp', {});
   }

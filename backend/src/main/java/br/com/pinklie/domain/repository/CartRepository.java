@@ -22,4 +22,6 @@ public interface CartRepository {
     Cart mergeAnonymousIntoUser(String anonymousToken, UUID userId);
 
     Optional<Cart> findById(UUID cartId);
+
+    Cart clearItems(UUID cartId);
 }

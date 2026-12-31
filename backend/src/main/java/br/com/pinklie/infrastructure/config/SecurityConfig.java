@@ -33,7 +33,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/catalog/**", "/uploads/**", "/api/cart").permitAll()
                         .requestMatchers("/api/cart/**", "/api/orders/whatsapp", "/api/auth/register", "/api/auth/login").permitAll()
-                        .requestMatchers("/api/checkout").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/shipping/quote").permitAll()
+                        .requestMatchers("/api/checkout", "/api/addresses").authenticated()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

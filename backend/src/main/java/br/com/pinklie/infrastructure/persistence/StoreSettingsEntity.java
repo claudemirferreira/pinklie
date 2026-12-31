@@ -17,7 +17,21 @@ public class StoreSettingsEntity {
     @Column(name = "min_order_cents", nullable = false)
     private int minOrderCents;
 
+    @Column(name = "manaus_shipping_cents", nullable = false)
+    private int manausShippingCents;
+
+    @Column(name = "manaus_deadline_days", nullable = false)
+    private int manausDeadlineDays;
+
     public int getMinOrderCents() {
         return minOrderCents;
+    }
+
+    public int getManausShippingCents() {
+        return manausShippingCents;
+    }
+
+    public int getManausDeadlineDays() {
+        return manausDeadlineDays;
     }
 }

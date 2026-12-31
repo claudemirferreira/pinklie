@@ -55,9 +55,12 @@ class AuthControllerTest {
 
         mockMvc.perform(post("/api/checkout")
                         .header("X-Cart-Token", cartToken)
-                        .header("Authorization", "Bearer " + token))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.allowed").value(true));
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"addressId":"00000000-0000-0000-0000-000000000001"}
+                                """))
+                .andExpect(status().isNotFound());
     }
 
     @Test

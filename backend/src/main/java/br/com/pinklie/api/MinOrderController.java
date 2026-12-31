@@ -8,8 +8,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Map;
-
 @RestController
 public class MinOrderController {
 
@@ -17,14 +15,6 @@ public class MinOrderController {
 
     public MinOrderController(AssertMinOrderUseCase assertMinOrderUseCase) {
         this.assertMinOrderUseCase = assertMinOrderUseCase;
-    }
-
-    @PostMapping("/api/checkout")
-    public Map<String, Object> checkout(
-            @RequestHeader(value = "X-Cart-Token", required = false) String cartToken
-    ) {
-        assertMinOrderUseCase.execute(CurrentCart.identity(cartToken));
-        return Map.of("allowed", true);
     }
 
     @PostMapping("/api/orders/whatsapp")

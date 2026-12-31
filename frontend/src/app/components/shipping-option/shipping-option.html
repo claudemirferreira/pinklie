@@ -1,0 +1,5 @@
+<section class="shipping">
+  <h2>Entrega em Manaus</h2>
+  <p>Frete: {{ quote().shipping | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+  <p>Prazo: {{ quote().deadlineDays }} dias</p>
+</section>

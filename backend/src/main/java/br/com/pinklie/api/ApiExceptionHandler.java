@@ -1,6 +1,10 @@
 package br.com.pinklie.api;
 
+import br.com.pinklie.application.exception.AddressNotFoundException;
 import br.com.pinklie.application.exception.CartItemNotFoundException;
+import br.com.pinklie.application.exception.DeliveryOnlyManausException;
+import br.com.pinklie.application.exception.EmptyCartException;
+import br.com.pinklie.application.exception.IncompleteCepException;
 import br.com.pinklie.application.exception.InsufficientStockException;
 import br.com.pinklie.application.exception.InvalidCredentialsException;
 import br.com.pinklie.application.exception.MinOrderNotReachedException;
@@ -22,9 +26,22 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", exception.getMessage()));
     }
 
-    @ExceptionHandler({CartItemNotFoundException.class, VariantUnavailableException.class})
+    @ExceptionHandler({CartItemNotFoundException.class, VariantUnavailableException.class, AddressNotFoundException.class})
     ResponseEntity<Map<String, Object>> notFound(RuntimeException exception) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", exception.getMessage()));
+    }
+
+    @ExceptionHandler(DeliveryOnlyManausException.class)
+    ResponseEntity<Map<String, Object>> delivery(DeliveryOnlyManausException exception) {
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Map.of(
+                "code", "DELIVERY_ONLY_MANAUS",
+                "message", exception.getMessage()
+        ));
+    }
+
+    @ExceptionHandler({IncompleteCepException.class, EmptyCartException.class})
+    ResponseEntity<Map<String, Object>> badRequest(RuntimeException exception) {
+        return ResponseEntity.badRequest().body(Map.of("message", exception.getMessage()));
     }
 
     @ExceptionHandler(MinOrderNotReachedException.class)

@@ -16,9 +16,22 @@ public class StoreSettingsRepositoryAdapter implements StoreSettingsRepository {
     @Override
     @Transactional(readOnly = true)
     public int minOrderCents() {
-        return repository.findAll().stream()
-                .findFirst()
-                .map(StoreSettingsEntity::getMinOrderCents)
-                .orElse(50000);
+        return settings().map(StoreSettingsEntity::getMinOrderCents).orElse(50000);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public int manausShippingCents() {
+        return settings().map(StoreSettingsEntity::getManausShippingCents).orElse(2500);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public int manausDeadlineDays() {
+        return settings().map(StoreSettingsEntity::getManausDeadlineDays).orElse(2);
+    }
+
+    private java.util.Optional<StoreSettingsEntity> settings() {
+        return repository.findAll().stream().findFirst();
     }
 }

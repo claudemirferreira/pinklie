@@ -8,12 +8,18 @@ import br.com.pinklie.application.usecase.ListActiveProductsUseCase;
 import br.com.pinklie.application.usecase.ListCatalogFiltersUseCase;
 import br.com.pinklie.application.usecase.LoginUseCase;
 import br.com.pinklie.application.usecase.MergeCartUseCase;
+import br.com.pinklie.application.usecase.PlaceOrderUseCase;
+import br.com.pinklie.application.usecase.QuoteManausShippingUseCase;
 import br.com.pinklie.application.usecase.RegisterCustomerUseCase;
 import br.com.pinklie.application.usecase.RemoveCartItemUseCase;
+import br.com.pinklie.application.usecase.SaveAddressUseCase;
 import br.com.pinklie.application.usecase.SearchCatalogUseCase;
 import br.com.pinklie.application.usecase.UpdateCartItemUseCase;
+import br.com.pinklie.application.usecase.ValidateManausAddressUseCase;
+import br.com.pinklie.domain.repository.AddressRepository;
 import br.com.pinklie.domain.repository.CartRepository;
 import br.com.pinklie.domain.repository.CategoryRepository;
+import br.com.pinklie.domain.repository.OrderRepository;
 import br.com.pinklie.domain.repository.ProductRepository;
 import br.com.pinklie.domain.repository.StoreSettingsRepository;
 import br.com.pinklie.domain.repository.UserRepository;
@@ -108,5 +114,43 @@ public class UseCaseConfig {
             CartRepository cartRepository
     ) {
         return new LoginUseCase(userRepository, passwordHasher, tokenIssuer, cartRepository);
+    }
+
+    @Bean
+    ValidateManausAddressUseCase validateManausAddressUseCase() {
+        return new ValidateManausAddressUseCase();
+    }
+
+    @Bean
+    QuoteManausShippingUseCase quoteManausShippingUseCase(
+            ValidateManausAddressUseCase validateManausAddressUseCase,
+            StoreSettingsRepository storeSettingsRepository
+    ) {
+        return new QuoteManausShippingUseCase(validateManausAddressUseCase, storeSettingsRepository);
+    }
+
+    @Bean
+    SaveAddressUseCase saveAddressUseCase(
+            ValidateManausAddressUseCase validateManausAddressUseCase,
+            AddressRepository addressRepository
+    ) {
+        return new SaveAddressUseCase(validateManausAddressUseCase, addressRepository);
+    }
+
+    @Bean
+    PlaceOrderUseCase placeOrderUseCase(
+            CartRepository cartRepository,
+            AddressRepository addressRepository,
+            OrderRepository orderRepository,
+            StoreSettingsRepository storeSettingsRepository,
+            ValidateManausAddressUseCase validateManausAddressUseCase
+    ) {
+        return new PlaceOrderUseCase(
+                cartRepository,
+                addressRepository,
+                orderRepository,
+                storeSettingsRepository,
+                validateManausAddressUseCase
+        );
     }
 }
