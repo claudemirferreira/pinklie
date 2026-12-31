@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Blusa canelada">
+  <rect width="800" height="1000" fill="#efe7dc"/>
+  <path d="M250 250 L350 210 L400 250 L450 210 L550 250 L590 430 L520 450 L500 780 L300 780 L280 450 L210 430 Z" fill="#c9a27a"/>
+  <text x="400" y="900" text-anchor="middle" font-family="Arial" font-size="36" fill="#5c432d">PK-1002</text>
+</svg>

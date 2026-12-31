@@ -1,0 +1,45 @@
+<form class="filters" (ngSubmit)="submit()">
+  <label>
+    Busca
+    <input name="q" [(ngModel)]="draft.q" placeholder="Nome, código ou referência" />
+  </label>
+  <label>
+    Categoria
+    <select name="categoria" [(ngModel)]="draft.categoria">
+      <option value="">Todas</option>
+      @for (category of options().categories; track category.id) {
+        <option [value]="category.slug">{{ category.name }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Tamanho
+    <select name="tamanho" [(ngModel)]="draft.tamanho">
+      <option value="">Todos</option>
+      @for (size of options().sizes; track size) {
+        <option [value]="size">{{ size }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Cor
+    <select name="cor" [(ngModel)]="draft.cor">
+      <option value="">Todas</option>
+      @for (color of options().colors; track color) {
+        <option [value]="color">{{ color }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Preço mínimo
+    <input name="precoMin" type="number" min="0" step="0.01" [(ngModel)]="draft.precoMin" />
+  </label>
+  <label>
+    Preço máximo
+    <input name="precoMax" type="number" min="0" step="0.01" [(ngModel)]="draft.precoMax" />
+  </label>
+  <div class="actions">
+    <button type="submit">Filtrar</button>
+    <button type="button" class="ghost" (click)="reset()">Limpar</button>
+  </div>
+</form>

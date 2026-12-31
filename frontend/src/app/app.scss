@@ -1,0 +1,25 @@
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: #fff;
+  border-bottom: 1px solid #f0dce4;
+}
+
+.brand {
+  color: #b4235a;
+  font-weight: 800;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+nav a {
+  color: #5c4450;
+  text-decoration: none;
+}
+
+main {
+  width: min(1120px, calc(100% - 32px));
+  margin: 24px auto 48px;
+}

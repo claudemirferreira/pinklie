@@ -1,0 +1,21 @@
+<a routerLink="/catalogo" class="back">Voltar ao catálogo</a>
+
+@if (loading()) {
+  <p>Carregando peça...</p>
+} @else if (notFound() || !product()) {
+  <section class="missing">
+    <h1>Produto não encontrado</h1>
+    <p>Essa peça não está disponível no catálogo.</p>
+  </section>
+} @else if (product(); as item) {
+  <article class="detail">
+    <app-product-gallery [images]="item.images" [name]="item.name" />
+    <div>
+      <p class="code">{{ item.code }}</p>
+      <h1>{{ item.name }}</h1>
+      <p class="price">{{ item.wholesalePrice | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+      <p class="description">{{ item.description }}</p>
+      <app-variant-picker [variants]="item.variants" (add)="addToCart($event)" />
+    </div>
+  </article>
+}

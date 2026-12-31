@@ -1,0 +1,15 @@
+<a class="card" [routerLink]="['/produto', product().slug]">
+  <div class="photo">
+    @if (product().imageUrl) {
+      <img [src]="product().imageUrl" [alt]="product().name" />
+    }
+    @if (!product().available) {
+      <span class="badge">Indisponível</span>
+    }
+  </div>
+  <div class="body">
+    <p class="code">{{ product().code }}</p>
+    <h2>{{ product().name }}</h2>
+    <p class="price">{{ product().wholesalePrice | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</p>
+  </div>
+</a>

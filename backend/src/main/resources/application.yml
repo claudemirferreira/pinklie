@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pinklie-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pinklie}
+    username: ${DB_USERNAME:pinklie}
+    password: ${DB_PASSWORD:pinklie}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Manaus
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+pinklie:
+  cors:
+    allowed-origin: ${APP_CORS_ORIGIN:http://localhost:4200}

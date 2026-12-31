@@ -1,0 +1,62 @@
+<div class="picker">
+  <div>
+    <p class="label">Cor</p>
+    <div class="options">
+      @for (color of colors(); track color) {
+        <button
+          type="button"
+          [class.active]="color === this.color()"
+          [disabled]="colorDisabled(color)"
+          (click)="chooseColor(color)"
+        >
+          {{ color }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div>
+    <p class="label">Tamanho</p>
+    <div class="options">
+      @for (size of sizes(); track size) {
+        <button
+          type="button"
+          [class.active]="size === this.size()"
+          [disabled]="sizeDisabled(size)"
+          (click)="chooseSize(size)"
+        >
+          {{ size }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (selected(); as variant) {
+    <p class="stock">
+      @if (variant.available) {
+        Estoque: {{ variant.stock }}
+      } @else {
+        Combinação esgotada
+      }
+    </p>
+  }
+
+  <label>
+    Quantidade
+    <input
+      type="number"
+      min="1"
+      [max]="selected()?.stock || 1"
+      [value]="quantity()"
+      [disabled]="!selected()?.available"
+      (input)="changeQuantity(+$any($event.target).value)"
+    />
+  </label>
+
+  <button class="buy" type="button" [disabled]="!selected()?.available" (click)="submit()">
+    Adicionar à sacola
+  </button>
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+</div>

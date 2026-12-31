@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Vestido midi floral">
+  <rect width="800" height="1000" fill="#f7e8ee"/>
+  <path d="M280 180 L400 140 L520 180 L560 320 L500 340 L520 860 L280 860 L300 340 L240 320 Z" fill="#d76b93"/>
+  <circle cx="360" cy="430" r="18" fill="#f4c3d4"/>
+  <circle cx="430" cy="510" r="22" fill="#f4c3d4"/>
+  <circle cx="350" cy="600" r="16" fill="#f4c3d4"/>
+  <circle cx="450" cy="680" r="20" fill="#f4c3d4"/>
+  <text x="400" y="940" text-anchor="middle" font-family="Arial" font-size="36" fill="#6b2d45">PK-1001</text>
+</svg>

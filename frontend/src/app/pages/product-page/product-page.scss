@@ -1,0 +1,38 @@
+.back {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #b4235a;
+  text-decoration: none;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+.code {
+  color: #8a6272;
+  margin: 0;
+}
+
+h1 {
+  margin: 8px 0;
+}
+
+.price {
+  color: #b4235a;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.description {
+  color: #5c4450;
+  line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+}

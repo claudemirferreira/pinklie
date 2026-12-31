@@ -1,0 +1,26 @@
+<section class="hero">
+  <p class="eyebrow">Atacado Pinklie</p>
+  <h1>Preço de atacado visível sem login</h1>
+  <p>Peças para revenda com entrega em Manaus. O pedido mínimo é R$ 500,00 em produtos.</p>
+</section>
+
+<app-catalog-filters
+  [options]="options()"
+  [filters]="filters()"
+  (apply)="apply($event)"
+  (clear)="clear()"
+/>
+
+@if (loading()) {
+  <p class="status">Carregando catálogo...</p>
+} @else if (products().length === 0 && hasActiveFilters()) {
+  <p class="status">Nenhum produto encontrado.</p>
+} @else if (products().length === 0) {
+  <p class="status">Não há peças disponíveis.</p>
+} @else {
+  <div class="grid">
+    @for (product of products(); track product.id) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+}

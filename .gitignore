@@ -1,0 +1,11 @@
+target/
+node_modules/
+dist/
+.angular/
+.idea/
+*.iml
+.env
+.DS_Store
+/uploads/
+backend/uploads/
+frontend/.angular/

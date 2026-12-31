@@ -1,0 +1,12 @@
+<div class="gallery">
+  @if (images().length > 0) {
+    <img class="main" [src]="images()[selected()]" [alt]="name()" />
+    <div class="thumbs">
+      @for (image of images(); track image; let index = $index) {
+        <button type="button" [class.active]="selected() === index" (click)="select(index)">
+          <img [src]="image" [alt]="name() + ' ' + (index + 1)" />
+        </button>
+      }
+    </div>
+  }
+</div>

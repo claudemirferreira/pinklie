@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pinklie-postgres
+    environment:
+      POSTGRES_DB: pinklie
+      POSTGRES_USER: pinklie
+      POSTGRES_PASSWORD: pinklie
+    ports:
+      - "5432:5432"
+    volumes:
+      - pinklie_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pinklie -d pinklie"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pinklie_pg:

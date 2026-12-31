@@ -1,0 +1,34 @@
+.main {
+  width: 100%;
+  border-radius: 18px;
+  background: #f7e8ee;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  border: 2px solid transparent;
+  padding: 0;
+  background: none;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 72px;
+  cursor: pointer;
+}
+
+button.active {
+  border-color: #b4235a;
+}
+
+button img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1;
+  object-fit: cover;
+}

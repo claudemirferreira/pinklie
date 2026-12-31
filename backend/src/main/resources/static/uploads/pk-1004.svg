@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Regata básica">
+  <rect width="800" height="1000" fill="#ececec"/>
+  <path d="M300 220 L360 220 L380 280 L420 280 L440 220 L500 220 L540 420 L490 440 L500 760 L300 760 L310 440 L260 420 Z" fill="#2d2d2d"/>
+  <text x="400" y="900" text-anchor="middle" font-family="Arial" font-size="36" fill="#333">PK-1004</text>
+</svg>
