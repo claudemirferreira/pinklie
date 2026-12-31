@@ -89,6 +89,71 @@ public class OrderRepositoryAdapter implements OrderRepository {
         );
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public java.util.Optional<br.com.pinklie.domain.model.StoreOrder> findByOrderNumber(String orderNumber) {
+        return orderRepository.findDetailedByOrderNumber(orderNumber).map(this::toStoreOrder);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public java.util.Optional<br.com.pinklie.domain.model.StoreOrder> findByOrderNumberAndUserId(String orderNumber, UUID userId) {
+        return orderRepository.findDetailedByOrderNumberAndUserId(orderNumber, userId).map(this::toStoreOrder);
+    }
+
+    @Override
+    @Transactional
+    public void markPaid(UUID orderId) {
+        OrderEntity order = orderRepository.findById(orderId).orElseThrow();
+        if ("PAID".equals(order.getStatus())) {
+            return;
+        }
+        order.setStatus("PAID");
+        orderRepository.save(order);
+    }
+
+    @Override
+    @Transactional
+    public boolean cancelAndRestoreStock(UUID orderId) {
+        OrderEntity order = orderRepository.findDetailedById(orderId).orElseThrow();
+        if (!"AWAITING_PAYMENT".equals(order.getStatus())) {
+            return false;
+        }
+        for (OrderItemEntity item : order.getItems()) {
+            ProductVariantEntity variant = variantRepository.findById(item.getVariantId()).orElseThrow();
+            variant.setStock(variant.getStock() + item.getQuantity());
+        }
+        order.setStatus("CANCELLED");
+        orderRepository.save(order);
+        return true;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public java.util.List<br.com.pinklie.domain.model.StoreOrder> findAwaitingPayment() {
+        return orderRepository.findDetailedByStatus("AWAITING_PAYMENT").stream().map(this::toStoreOrder).toList();
+    }
+
+    private br.com.pinklie.domain.model.StoreOrder toStoreOrder(OrderEntity order) {
+        return new br.com.pinklie.domain.model.StoreOrder(
+                order.getId(),
+                order.getOrderNumber(),
+                order.getUserId(),
+                order.getStatus(),
+                BigDecimal.valueOf(order.getTotalCents(), 2),
+                order.getCreatedAt(),
+                order.getCep(),
+                order.getStreet(),
+                order.getNumber(),
+                order.getNeighborhood(),
+                order.getCity(),
+                order.getState(),
+                order.getItems().stream()
+                        .map(item -> new br.com.pinklie.domain.model.StoreOrder.OrderLine(item.getVariantId(), item.getQuantity()))
+                        .toList()
+        );
+    }
+
     private String nextOrderNumber() {
         Number sequence = (Number) entityManager
                 .createNativeQuery("SELECT nextval('order_number_seq')")

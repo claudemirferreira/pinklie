@@ -7,6 +7,11 @@ import br.com.pinklie.application.exception.EmptyCartException;
 import br.com.pinklie.application.exception.IncompleteCepException;
 import br.com.pinklie.application.exception.InsufficientStockException;
 import br.com.pinklie.application.exception.InvalidCredentialsException;
+import br.com.pinklie.application.exception.InvalidPaymentException;
+import br.com.pinklie.application.exception.InvalidWebhookException;
+import br.com.pinklie.application.exception.OrderNotFoundException;
+import br.com.pinklie.application.exception.PaymentGatewayException;
+import br.com.pinklie.application.exception.PaymentMethodDisabledException;
 import br.com.pinklie.application.exception.MinOrderNotReachedException;
 import br.com.pinklie.application.exception.RegistrationRejectedException;
 import br.com.pinklie.application.exception.VariantUnavailableException;
@@ -26,7 +31,7 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", exception.getMessage()));
     }
 
-    @ExceptionHandler({CartItemNotFoundException.class, VariantUnavailableException.class, AddressNotFoundException.class})
+    @ExceptionHandler({CartItemNotFoundException.class, VariantUnavailableException.class, AddressNotFoundException.class, OrderNotFoundException.class})
     ResponseEntity<Map<String, Object>> notFound(RuntimeException exception) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", exception.getMessage()));
     }
@@ -39,9 +44,19 @@ public class ApiExceptionHandler {
         ));
     }
 
-    @ExceptionHandler({IncompleteCepException.class, EmptyCartException.class})
+    @ExceptionHandler({IncompleteCepException.class, EmptyCartException.class, InvalidPaymentException.class, InvalidWebhookException.class})
     ResponseEntity<Map<String, Object>> badRequest(RuntimeException exception) {
         return ResponseEntity.badRequest().body(Map.of("message", exception.getMessage()));
+    }
+
+    @ExceptionHandler(PaymentMethodDisabledException.class)
+    ResponseEntity<Map<String, Object>> disabled(PaymentMethodDisabledException exception) {
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Map.of("message", exception.getMessage()));
+    }
+
+    @ExceptionHandler(PaymentGatewayException.class)
+    ResponseEntity<Map<String, Object>> gateway(PaymentGatewayException exception) {
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(Map.of("message", exception.getMessage()));
     }
 
     @ExceptionHandler(MinOrderNotReachedException.class)

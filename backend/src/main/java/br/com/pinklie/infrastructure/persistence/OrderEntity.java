@@ -79,16 +79,48 @@ public class OrderEntity {
         return status;
     }
 
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public int getTotalCents() {
+        return totalCents;
+    }
+
+    public java.time.OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public String getCep() {
+        return cep;
+    }
+
+    public String getStreet() {
+        return street;
+    }
+
+    public String getNumber() {
+        return number;
+    }
+
+    public String getNeighborhood() {
+        return neighborhood;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
     public int getSubtotalCents() {
         return subtotalCents;
     }
 
     public int getShippingCents() {
         return shippingCents;
-    }
-
-    public int getTotalCents() {
-        return totalCents;
     }
 
     public Set<OrderItemEntity> getItems() {

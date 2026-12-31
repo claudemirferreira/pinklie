@@ -34,4 +34,39 @@ public class StoreSettingsEntity {
     public int getManausDeadlineDays() {
         return manausDeadlineDays;
     }
+
+    @Column(name = "pix_enabled", nullable = false)
+    private boolean pixEnabled;
+
+    @Column(name = "card_enabled", nullable = false)
+    private boolean cardEnabled;
+
+    @Column(name = "boleto_enabled", nullable = false)
+    private boolean boletoEnabled;
+
+    @Column(name = "pix_expires_minutes", nullable = false)
+    private int pixExpiresMinutes;
+
+    @Column(name = "boleto_due_days", nullable = false)
+    private int boletoDueDays;
+
+    public boolean isPixEnabled() {
+        return pixEnabled;
+    }
+
+    public boolean isCardEnabled() {
+        return cardEnabled;
+    }
+
+    public boolean isBoletoEnabled() {
+        return boletoEnabled;
+    }
+
+    public int getPixExpiresMinutes() {
+        return pixExpiresMinutes;
+    }
+
+    public int getBoletoDueDays() {
+        return boletoDueDays;
+    }
 }

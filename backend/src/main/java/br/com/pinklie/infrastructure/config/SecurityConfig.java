@@ -34,7 +34,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/catalog/**", "/uploads/**", "/api/cart").permitAll()
                         .requestMatchers("/api/cart/**", "/api/orders/whatsapp", "/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/shipping/quote").permitAll()
-                        .requestMatchers("/api/checkout", "/api/addresses").authenticated()
+                        .requestMatchers("/api/checkout", "/api/addresses", "/api/payments", "/api/orders/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/webhooks/mercadopago").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

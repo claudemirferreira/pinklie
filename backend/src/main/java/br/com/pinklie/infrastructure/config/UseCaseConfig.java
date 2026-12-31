@@ -15,7 +15,13 @@ import br.com.pinklie.application.usecase.RemoveCartItemUseCase;
 import br.com.pinklie.application.usecase.SaveAddressUseCase;
 import br.com.pinklie.application.usecase.SearchCatalogUseCase;
 import br.com.pinklie.application.usecase.UpdateCartItemUseCase;
+import br.com.pinklie.application.usecase.CreatePaymentUseCase;
+import br.com.pinklie.application.usecase.ExpireUnpaidOrdersUseCase;
+import br.com.pinklie.application.usecase.GetOrderPaymentUseCase;
+import br.com.pinklie.application.usecase.HandlePaymentWebhookUseCase;
 import br.com.pinklie.application.usecase.ValidateManausAddressUseCase;
+import br.com.pinklie.domain.payment.PaymentGateway;
+import br.com.pinklie.domain.repository.PaymentRepository;
 import br.com.pinklie.domain.repository.AddressRepository;
 import br.com.pinklie.domain.repository.CartRepository;
 import br.com.pinklie.domain.repository.CategoryRepository;
@@ -26,6 +32,7 @@ import br.com.pinklie.domain.repository.UserRepository;
 import br.com.pinklie.domain.repository.VariantOfferRepository;
 import br.com.pinklie.domain.security.PasswordHasher;
 import br.com.pinklie.domain.security.TokenIssuer;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -152,5 +159,57 @@ public class UseCaseConfig {
                 storeSettingsRepository,
                 validateManausAddressUseCase
         );
+    }
+
+    @Bean
+    CreatePaymentUseCase createPaymentUseCase(
+            OrderRepository orderRepository,
+            PaymentRepository paymentRepository,
+            UserRepository userRepository,
+            StoreSettingsRepository storeSettingsRepository,
+            PaymentGateway paymentGateway
+    ) {
+        return new CreatePaymentUseCase(
+                orderRepository,
+                paymentRepository,
+                userRepository,
+                storeSettingsRepository,
+                paymentGateway
+        );
+    }
+
+    @Bean
+    GetOrderPaymentUseCase getOrderPaymentUseCase(
+            OrderRepository orderRepository,
+            PaymentRepository paymentRepository,
+            StoreSettingsRepository storeSettingsRepository,
+            @Value("${pinklie.mercadopago.public-key:}") String publicKey,
+            @Value("${pinklie.payments.sandbox:true}") boolean sandbox
+    ) {
+        return new GetOrderPaymentUseCase(
+                orderRepository,
+                paymentRepository,
+                storeSettingsRepository,
+                publicKey,
+                sandbox
+        );
+    }
+
+    @Bean
+    HandlePaymentWebhookUseCase handlePaymentWebhookUseCase(
+            PaymentGateway paymentGateway,
+            PaymentRepository paymentRepository,
+            OrderRepository orderRepository
+    ) {
+        return new HandlePaymentWebhookUseCase(paymentGateway, paymentRepository, orderRepository);
+    }
+
+    @Bean
+    ExpireUnpaidOrdersUseCase expireUnpaidOrdersUseCase(
+            OrderRepository orderRepository,
+            PaymentRepository paymentRepository,
+            StoreSettingsRepository storeSettingsRepository
+    ) {
+        return new ExpireUnpaidOrdersUseCase(orderRepository, paymentRepository, storeSettingsRepository);
     }
 }

@@ -40,6 +40,14 @@ public class OrderItemEntity {
     @Column(name = "unit_price", nullable = false)
     private BigDecimal unitPrice;
 
+    public UUID getVariantId() {
+        return variantId;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
     public static OrderItemEntity create(
             OrderEntity order,
             UUID variantId,

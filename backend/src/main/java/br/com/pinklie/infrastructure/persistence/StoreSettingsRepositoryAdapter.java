@@ -31,6 +31,36 @@ public class StoreSettingsRepositoryAdapter implements StoreSettingsRepository {
         return settings().map(StoreSettingsEntity::getManausDeadlineDays).orElse(2);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public boolean pixEnabled() {
+        return settings().map(StoreSettingsEntity::isPixEnabled).orElse(true);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean cardEnabled() {
+        return settings().map(StoreSettingsEntity::isCardEnabled).orElse(true);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean boletoEnabled() {
+        return settings().map(StoreSettingsEntity::isBoletoEnabled).orElse(true);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public int pixExpiresMinutes() {
+        return settings().map(StoreSettingsEntity::getPixExpiresMinutes).orElse(30);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public int boletoDueDays() {
+        return settings().map(StoreSettingsEntity::getBoletoDueDays).orElse(3);
+    }
+
     private java.util.Optional<StoreSettingsEntity> settings() {
         return repository.findAll().stream().findFirst();
     }

@@ -7,4 +7,14 @@ public interface StoreSettingsRepository {
     int manausShippingCents();
 
     int manausDeadlineDays();
+
+    boolean pixEnabled();
+
+    boolean cardEnabled();
+
+    boolean boletoEnabled();
+
+    int pixExpiresMinutes();
+
+    int boletoDueDays();
 }
